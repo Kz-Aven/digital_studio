@@ -1,5 +1,25 @@
 [
   {
+    "id": "shared-agent-memory",
+    "title": "每换一个 AI，我就得重新教它做事。后来我搭了个共享记忆库",
+    "source": "wechat",
+    "topic": "maker",
+    "type": "project",
+    "tags": [
+      "共享记忆",
+      "Obsidian",
+      "Agent"
+    ],
+    "publishedAt": "2026-11-29",
+    "dateStatus": "verified",
+    "editorialOrder": 32,
+    "cover": {
+      "src": "/images/writing/articles/shared-agent-memory/01-memory-layers.webp",
+      "alt": "共享记忆库的三层结构：开工便笺、项目资料和原始对话"
+    },
+    "localSlug": "shared-agent-memory"
+  },
+  {
     "id": "h8s63rWNxntNCECJ5tw7RQ",
     "title": "企业 Agent 权限治理：从账号托管到六维权限体系的落地实践",
     "source": "wechat",
@@ -19,7 +39,7 @@
     "sourceUrl": "https://mp.weixin.qq.com/s/h8s63rWNxntNCECJ5tw7RQ"
   },
   {
-    "id": "agent-skill-self-evolution",
+    "id": "vZf1bmNk0txyhGiWqM6jAg",
     "title": "我给 Agent 做了一套技能自进化机制（RSI）",
     "source": "wechat",
     "topic": "governance",
@@ -34,7 +54,8 @@
       "src": "/images/writing/agent-skill-self-evolution.webp",
       "alt": "用户纠正被加入下一版 Skill 工作规则"
     },
-    "localSlug": "agent-skill-self-evolution"
+    "localSlug": "agent-skill-self-evolution",
+    "sourceUrl": "https://mp.weixin.qq.com/s/vZf1bmNk0txyhGiWqM6jAg"
   },
   {
     "id": "fdWVNDcCTLbniubZQY0iLw",

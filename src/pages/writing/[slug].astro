@@ -39,7 +39,7 @@ const hrefOf = (e: typeof entry) => e.localSlug ? `/writing/${e.localSlug}/` : e
     {entry.excerpt && <p class="page-description">{entry.excerpt}</p>}
     <div class="article-actions mono" data-pagefind-ignore>
       {entry.publishedAt ? <time datetime={entry.publishedAt}>{formatDate(new Date(entry.publishedAt))}</time> : <span>发表日期待核实</span>}
-      {entry.sourceUrl && <a class="text-link" href={entry.sourceUrl} target="_blank" rel="noopener noreferrer">公众号原文 ↗</a>}
+      {entry.sourceUrl ? <a class="text-link" href={entry.sourceUrl} target="_blank" rel="noopener noreferrer">公众号原文 ↗</a> : <span>站内首发</span>}
     </div>
   </header>
   {series.length > 1 && <nav class="series-rail" aria-label="专题进度" data-pagefind-ignore>
