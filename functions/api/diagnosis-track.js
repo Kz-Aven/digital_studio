@@ -15,6 +15,7 @@ function addUniqueBounded(arr, val, limit = 5000) {
 
 const HIGH_INTENT_EVENTS = new Set([
   'open_report',
+  'download_poster',
   'copy_report',
   'copy_wechat',
   'copy_keyword',

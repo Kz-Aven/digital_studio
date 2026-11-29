@@ -1,11 +1,20 @@
-function randomCode(prefix = 'WZ') {
-  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-  const pick = (n) => {
-    const arr = new Uint8Array(n);
-    crypto.getRandomValues(arr);
-    return Array.from(arr, (b) => chars[b % chars.length]).join('');
-  };
-  return `${prefix}-${pick(4)}-${pick(4)}`;
+function randomCode() {
+  const letters = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+  const digits = '23456789';
+  const all = letters + digits;
+  const arr = new Uint8Array(6);
+  crypto.getRandomValues(arr);
+  const chars = [
+    letters[arr[0] % letters.length],
+    digits[arr[1] % digits.length],
+    all[arr[2] % all.length],
+    all[arr[3] % all.length]
+  ];
+  for (let i = chars.length - 1; i > 0; i--) {
+    const j = arr[4 + (i % 2)] % (i + 1);
+    [chars[i], chars[j]] = [chars[j], chars[i]];
+  }
+  return chars.join('');
 }
 
 function nowBj() {
@@ -47,8 +56,8 @@ export async function onRequestPost(context) {
     const maxDevices = Math.min(10, Math.max(1, Number(body.maxDevices) || 3));
     const created = [];
     for (let i = 0; i < count; i++) {
-      let code = randomCode('WZ');
-      while (store[code]) code = randomCode('WZ');
+      let code = randomCode();
+      while (store[code]) code = randomCode();
       store[code] = {
         code,
         note: count > 1 ? (note ? `${note} #${i + 1}` : `批量发卡 #${i + 1}`) : (note || '微信直购'),
