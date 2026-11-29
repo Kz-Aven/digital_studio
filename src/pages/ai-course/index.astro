@@ -1,0 +1,167 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Container from '../../components/Container.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+
+const lessons = [
+  {
+    no: '01',
+    tag: '算账选点',
+    title: '买了豆包和 WorkBuddy，公司利润为什么一分没涨？',
+    summary: '动手验证瓶颈利润法则，看清企业软件五层账本，推演 300 人制造企业招人与找外援的真实账本，带走自家第 1 份试点立项单。',
+    href: '/ai-course/lesson-01/',
+    status: '免费试学',
+    available: true,
+    paid: false,
+  },
+  {
+    no: '02',
+    tag: '理清家底',
+    title: '为什么 90% 的厂一上来做 Agent 就翻车？',
+    summary: '围绕 1 条核心业务整理 4 张权威底表，用 75/25 人工抽检分工把散落在表格与人脑里的料号口径彻底对齐。',
+    href: '/ai-course/lesson-02/',
+    status: '需授权码',
+    available: true,
+    paid: true,
+  },
+  {
+    no: '03',
+    tag: '顺着现场改',
+    title: '先打送货单再异步记账，保住一线节奏才最稳',
+    summary: '拆解真实工厂出货与报工取舍：为什么报工要压到只填 2 项，为什么一料多品主动保留人工复核性价比更高。',
+    href: '/ai-course/lesson-03/',
+    status: '需授权码',
+    available: true,
+    paid: true,
+  },
+  {
+    no: '04',
+    tag: '控风险立规矩',
+    title: '装好六道安全闸，先拿历史旧单据给 AI 做上岗考试',
+    summary: '复盘微信跟单防串单、群聊防泄密与销售助理错绑客户事件，建立从调用、动作到真实底表的四层验收标准。',
+    href: '/ai-course/lesson-04/',
+    status: '需授权码',
+    available: true,
+    paid: true,
+  },
+  {
+    no: '05',
+    tag: '搞定员工配合',
+    title: '效率提了 8 倍，怎么防止老员工抵触藏经验？',
+    summary: '破除管理中的棘轮效应：先上线 AI 工友帮一线省掉日报和抄表，再把省出的时间与激励机制摆上台面。',
+    href: '/ai-course/lesson-05/',
+    status: '需授权码',
+    available: true,
+    paid: true,
+  },
+  {
+    no: '06',
+    tag: '30 天施工图',
+    title: '自己干怎么排期？找外部服务商怎么防坑验收？',
+    summary: '汇总前面五步决策，一键生成可发给管理层与服务商的一页纸 30 天落地任务单与服务商防坑 12 问。',
+    href: '/ai-course/lesson-06/',
+    status: '需授权码',
+    available: true,
+    paid: true,
+  },
+];
+---
+<BaseLayout
+  title="企业 AI 业务流落地实战"
+  description="面向有接单、跟单与交付链条的中小企业负责人，用可交互沙盘与一线实战案例讲清怎么算账选点、理清底表、控住风险并跑通第一条 AI 业务线。"
+  searchable
+>
+  <Container>
+    <section class="course-hero">
+      <p class="mono course-eyebrow">文钊先生 · 企业 AI 业务流落地实战</p>
+      <h1>把 AI 真正接进公司业务流，先算清账，再动手改</h1>
+      <p class="course-lead">
+        面向有接单、跟单与交付链条的实体制造和 B2B 贸易企业负责人。每一课均采用可动手操作的交互沙盘，直接复用一线工厂与 CRM 真实落地案例，帮你省掉盲目招人与找错服务商的试错成本。
+      </p>
+      <div class="course-hero-actions">
+        <a class="button" href="/ai-diagnosis/">3 分钟免费自测切入点</a>
+        <a class="button button--ghost" href="/ai-course/lesson-01/">免费试学第 1 课 →</a>
+      </div>
+    </section>
+
+    <section class="course-pillars" aria-label="核心特点">
+      <div class="course-pillar">
+        <p class="mono">01 · 只谈经营账</p>
+        <h3>拒绝玄乎概念</h3>
+        <p>所有判断全部落到漏单挽回、重复工时释放、预算上限与验收底线，不堆砌算法术语。</p>
+      </div>
+      <div class="course-pillar">
+        <p class="mono">02 · 可动手沙盘</p>
+        <h3>拖滑块看真实后果</h3>
+        <p>用瓶颈流水线、安全闸演练和 90 天经营推演替代枯燥文字墙，10 分钟刷完一课即能上手用。</p>
+      </div>
+      <div class="course-pillar">
+        <p class="mono">03 · 带走施工单</p>
+        <h3>直接下发团队执行</h3>
+        <p>配套一页诊断摘要、试点立项单、四张底表模板与服务商防坑清单，看完就能拿回公司落地。</p>
+      </div>
+    </section>
+
+    <section class="course-syllabus" aria-labelledby="syllabus-title">
+      <SectionHeading id="syllabus-title" title="6 课实战目录" note="全部交互式网页呈现 · 持续更新" />
+      <ol class="syllabus-list">
+        {lessons.map((item) => (
+          <li class="syllabus-item" data-available={item.available ? 'true' : 'false'}>
+            <div class="syllabus-no mono">{item.no}</div>
+            <div class="syllabus-main">
+              <div class="syllabus-meta">
+                <span class="mono syllabus-tag">{item.tag}</span>
+                <span class={`syllabus-status ${item.available ? 'is-live' : ''}`} data-paid-badge={item.paid ? 'true' : undefined}>{item.status}</span>
+              </div>
+              {item.available && item.href ? (
+                <h3><a href={item.href}>{item.title}</a></h3>
+              ) : (
+                <h3>{item.title}</h3>
+              )}
+              <p>{item.summary}</p>
+            </div>
+            <div class="syllabus-action">
+              {item.available && item.href ? (
+                <a class="button" href={item.href} data-paid-btn={item.paid ? 'true' : undefined}>{item.paid ? '获取授权码解锁' : '免费试学'}</a>
+              ) : (
+                <span class="mono syllabus-soon">关注公众号订阅更新</span>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="course-wechat-band" aria-labelledby="wechat-cta-title">
+      <div class="course-wechat-copy">
+        <p class="mono">文钊先生 · 公众号「超越产品思维」</p>
+        <h2 id="wechat-cta-title">获取全部 6 课更新、4 张底表模板或预约业务诊断</h2>
+        <p>
+          微信扫码关注公众号「超越产品思维」，后台回复关键词「AI落地」，即可免费领取《企业数据盘点 4 张底表模板》与《服务商防坑 12 问》。后续课程更新、完整实战沙盘解锁以及 1 对 1 企业业务梳理，均在公众号同步开放。
+        </p>
+        <div class="course-hero-actions">
+          <a class="button course-btn-red" href="/ai-diagnosis/">先做 3 分钟落地自测</a>
+          <a class="button course-btn-light-ghost" href="/writing/topics/manufacturing/">阅读一线工厂实战文章</a>
+        </div>
+      </div>
+      <div class="course-wechat-qr">
+        <img src="/images/wechat-qr.jpg" width="160" height="160" alt="超越产品思维公众号二维码" loading="lazy" decoding="async" />
+        <p class="mono">扫码关注 · 回复「AI落地」</p>
+      </div>
+    </section>
+  </Container>
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    if (!localStorage.getItem('kz_ai_course_unlock_v1')) return;
+    document.querySelectorAll('[data-paid-badge="true"]').forEach((el) => {
+      el.textContent = '已解锁';
+      el.style.background = 'rgba(31, 107, 82, 0.12)';
+      el.style.color = '#1f6b52';
+    });
+    document.querySelectorAll('[data-paid-btn="true"]').forEach((el) => {
+      el.textContent = '进入学习';
+    });
+  })();
+</script>

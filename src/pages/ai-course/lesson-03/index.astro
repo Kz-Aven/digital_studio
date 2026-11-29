@@ -1,0 +1,575 @@
+---
+import CoursePageShell from '../../../components/CoursePageShell.astro';
+---
+<CoursePageShell
+  title="第 3 课：顺着现场改 · 企业 AI 业务流落地实战"
+  description="先打送货单再异步记账，保住一线节奏才最稳。通过双轨出货动画、2 项极简报工体验、自动与人工边界裁决台，掌握不拖慢车间的 AI 落地心法。"
+  backLabel="实战目录"
+  backHref="/ai-course/"
+  peerLabel="下一课：控风险立规矩"
+  peerHref="/ai-course/lesson-04/"
+  locked
+>
+  <div class="lesson3-embed">
+    <section class="lesson-hero">
+      <div class="lesson-meta">
+        <span class="lesson-badge">第 3 课 · 顺着现场改</span>
+        <span>预计动手体验 12 分钟</span>
+        <span>主理人：文钊先生</span>
+      </div>
+      <h1>先打送货单再异步记账，保住一线节奏才最稳</h1>
+      <p class="hero-lead">
+        很多系统图纸画得很漂亮，一放进仓库和车间就被一线悄悄抛弃。原因很简单：图纸只算数据有多顺，忘了货车司机在门口等着拿单发车，忘了领班忙完 12 小时早班根本不想填十几个字段。这一课带你掌握顺着现场节奏改流程的三个硬取舍。
+      </p>
+    </section>
+
+    <!-- 实验一：同步全自动 vs 异步半自动 双轨时间轴动画 -->
+    <section class="chapter">
+      <div class="chapter-kicker">实验 01 · 等待放在哪里</div>
+      <h2>把实时打印留在现场，把 AI 记账放到后台每小时跑一次</h2>
+      <p class="chapter-intro">
+        同一笔出库藏着两种完全不同的时间要求：送货单要立刻打给司机发车，出库台账晚 1 小时入库并不耽误经营。点击下方「开始模拟发车」，亲眼对比两种方案下货车排队与台账入库的差别。
+      </p>
+
+      <div class="card">
+        <div class="interactive-guide" id="simGuide">
+          <span class="guide-left">
+            <span class="pulse-dot"></span>
+            <span id="simGuideText">交互提示：点击下方「模拟 3 辆货车集中出货」按钮，直接观察两条轨道的现场响应对比</span>
+          </span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn-run" id="btnRunDelivery" type="button">模拟 3 辆货车集中出货</button>
+            <button class="course-sub-btn" id="btnResetDelivery" type="button">重置</button>
+          </div>
+        </div>
+
+        <div class="dual-tracks">
+          <!-- 方案 A：同步全自动 -->
+          <div class="track-card track-bad">
+            <div class="track-head">
+              <span class="track-badge badge-bad">方案 A · 同步全自动</span>
+              <span class="track-stat" id="statSync">司机平均等待：待测</span>
+            </div>
+            <div class="track-desc">仓库先录台账 → 等 AI 解析回填模板 → 等 AI 调用本地打印机 → 才给司机送货单</div>
+            <div class="track-rail">
+              <div class="rail-step" id="syncS1">1. 录出库</div>
+              <div class="rail-arrow">→</div>
+              <div class="rail-step" id="syncS2">2. AI 调打印机</div>
+              <div class="rail-arrow">→</div>
+              <div class="rail-step" id="syncS3">3. 司机拿单走</div>
+            </div>
+            <div class="track-log" id="logSync">点击上方「模拟 3 辆货车集中出货」观察同步阻塞过程</div>
+          </div>
+
+          <!-- 方案 B：先打印，后异步入账 -->
+          <div class="track-card track-good">
+            <div class="track-head">
+              <span class="track-badge badge-good">方案 B · 现场先打单 + 每小时异步入账</span>
+              <span class="track-stat" id="statAsync">司机平均等待：待测</span>
+            </div>
+            <div class="track-desc">仓库照常秒打送货单放行货车，文件存进固定文件夹，WorkBuddy 每小时后台定时读取入台账</div>
+            <div class="track-rail">
+              <div class="rail-step" id="asyncS1">1. 现场秒打单</div>
+              <div class="rail-arrow">→</div>
+              <div class="rail-step" id="asyncS2">2. 司机立刻走</div>
+              <div class="rail-arrow">⇢</div>
+              <div class="rail-step" id="asyncS3">3. 每小时后台入账</div>
+            </div>
+            <div class="track-log" id="logAsync">点击上方「模拟 3 辆货车集中出货」观察异步分流效果</div>
+          </div>
+        </div>
+
+        <div class="tradeoff-note">
+          <strong>延迟不是免费午餐，老板必须看清代价：</strong>每小时异步入账意味着刚发走的那批货，在定时任务跑完前暂时没扣减库存。如果厂里每天出货量不大，这 1 小时时间差完全可接受；若出货极密、多订单实时抢同一批库存，则需缩短同步间隔或改走实时系统。
+        </div>
+      </div>
+    </section>
+
+    <!-- 实验二：车间报工极简 2 项对比体验 -->
+    <section class="chapter">
+      <div class="chapter-kicker">实验 02 · 一线录入减负</div>
+      <h2>为什么领班评价「方便多了」？把 8 项表单压成只填 2 项</h2>
+      <p class="chapter-intro">
+        以前车间领班在纸质日报上手写班次、机台、客户、型号和数量，单据堆在办公室没人录进电脑。点一下下方左右两张手机报工卡片，亲身体会一线工人为什么愿意天天用右边这套。
+      </p>
+
+      <div class="card">
+        <div class="report-compare">
+          <div class="phone-card phone-heavy">
+            <div class="phone-top">
+              <span class="phone-tag tag-bad">传统重表单 · 填完约 45 秒</span>
+              <span class="phone-rate">30 天坚持率：不到 20%</span>
+            </div>
+            <div class="fake-fields">
+              <div class="fake-field"><span>生产日期与班次</span><em>手动选择</em></div>
+              <div class="fake-field"><span>所属客户全称</span><em>手动查找</em></div>
+              <div class="fake-field"><span>客户外部料号</span><em>翻纸单抄写</em></div>
+              <div class="fake-field"><span>厂内产品名称</span><em>手动输入</em></div>
+              <div class="fake-field"><span>颜色与材质属性</span><em>下拉多选</em></div>
+              <div class="fake-field"><span>注塑机台编号</span><em>手动输入</em></div>
+              <div class="fake-field"><span>合格数量与次品数</span><em>分别填写</em></div>
+              <div class="fake-field"><span>领班复核签名</span><em>手写上传</em></div>
+            </div>
+            <p class="phone-foot">旺季赶货时车间吵闹、手沾油污，填到一半直接放弃，退回口头打电话。</p>
+          </div>
+
+          <div class="phone-card phone-light">
+            <div class="phone-top">
+              <span class="phone-tag tag-good">企微极简 2 项 · 填完约 5 秒</span>
+              <span class="phone-rate is-good">领班实测反馈：方便多了</span>
+            </div>
+            <div class="live-form">
+              <div class="live-field">
+                <label for="demoSku">只需选第 1 项：产品料号</label>
+                <select id="demoSku">
+                  <option value="P-101-BK">P-101-BK · 12V 电源外壳上盖</option>
+                  <option value="P-102-BK">P-102-BK · 12V 电源外壳下盖</option>
+                  <option value="P-205-WH">P-205-WH · 国标三孔插座下盖</option>
+                </select>
+              </div>
+              <div class="live-field">
+                <label for="demoQty">只需填第 2 项：本班完成数量</label>
+                <input type="number" id="demoQty" value="480" min="10" max="9999" />
+              </div>
+              <button class="btn-submit-demo" id="btnDemoReport" type="button">模拟领班一键提交</button>
+            </div>
+            <div class="auto-brought" id="autoBroughtBox">
+              <div class="auto-title">以下 5 项由底表与登录身份自动带出，工人零填写：</div>
+              <div class="auto-grid" id="autoGrid"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 实验三：一料多品与自动/人工边界裁决台 -->
+    <section class="chapter">
+      <div class="chapter-kicker">判断 03 · 敢对 10% 异常放弃全自动</div>
+      <h2>什么时候该全自动，什么时候必须弹给人工 10 秒处理？</h2>
+      <p class="chapter-intro">
+        工厂里 90% 的订单是一个客户料号对应一个厂内产品，但总有 10% 是一料多品，比如一个套装料号对应厂内上盖和下盖两个库存。硬把这 10% 做成全自动，研发费翻倍还爱算错账。请你对下面 5 个高频业务动作做边界裁决。
+      </p>
+
+      <div class="card">
+        <div class="boundary-hud">
+          <div class="hud-item">
+            <span class="hud-label">已裁决场景</span>
+            <span class="hud-num" id="boundDone">0 / 5</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">一线稳健度评分</span>
+            <span class="hud-num" id="boundScore">待裁决</span>
+          </div>
+          <div style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="course-sub-btn" id="btnBoundStandard" type="button">看一线标准裁决</button>
+            <button class="course-sub-btn" id="btnBoundReset" type="button">重新裁决</button>
+          </div>
+        </div>
+
+        <div class="boundary-list" id="boundaryList"></div>
+
+        <div class="verdict-box" style="margin-top:14px;">
+          <strong>人工复核卡片的核心铁律：</strong>把异常弹给人复核时，不能只冷冰冰标一句「请核对」。卡片里必须自动带上<strong>原订单号、客户料号、匹配到的候选厂内产品列表以及已处理状态</strong>，让接手的人 10 秒看懂依据、立刻拆完。
+        </div>
+      </div>
+    </section>
+
+    <!-- 实操产出：人机分工与异步约定单 -->
+    <section class="chapter">
+      <div class="chapter-kicker">实操产出 · 现场落地规矩</div>
+      <h2>生成《第一条 AI 业务线人机分工与异步约定单》</h2>
+      <p class="chapter-intro">
+        把现场速度要求、后台同步间隔和异常兜底人提前写在一页纸上，避免上线后因为 1 小时数据时间差或异常单没人管引发扯皮。
+      </p>
+
+      <div class="card">
+        <div class="form-grid">
+          <div class="field">
+            <label for="selFastAction">哪一步必须保住现场秒级节奏</label>
+            <select id="selFastAction">
+              <option value="仓库填写并打印送货单，货车不等待系统同步">仓库填写并打印送货单，货车不等待系统同步</option>
+              <option value="车间领班 5 秒填完料号与数量即回产线">车间领班 5 秒填完料号与数量即回产线</option>
+              <option value="业务员第一时间安抚延期客户，AI 禁止擅自承诺交期">业务员第一时间安抚延期客户，AI 禁止擅自承诺交期</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="selSyncFreq">后台 AI 归集入账的同步节奏</label>
+            <select id="selSyncFreq">
+              <option value="每 1 小时定时读取文件夹写入台账，当日业务量可接受此时间差">每 1 小时定时读取文件夹写入台账，当日业务量可接受此时间差</option>
+              <option value="每天午休 12:00 与下班 18:00 各同步汇总一次">每天午休 12:00 与下班 18:00 各同步汇总一次</option>
+              <option value="出货频繁，采用提交后 5 分钟内准实时写入">出货频繁，采用提交后 5 分钟内准实时写入</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="inpExceptionOwner">一料多品或字段缺失的待复核卡片交给谁</label>
+            <input type="text" id="inpExceptionOwner" value="生产文员或仓库主管，每天下午 5 点前清零待复核清单" />
+          </div>
+          <div class="field">
+            <label for="inpVerifyRule">上线前拿几笔真实单据核对业务结果</label>
+            <input type="text" id="inpVerifyRule" value="各抽 5 笔常规单与 3 笔多料号异常单，核对原文件与库存数字完全一致" />
+          </div>
+        </div>
+
+        <pre class="charter-preview" id="rulePreview"></pre>
+        <button class="btn-primary" id="btnCopyRule" type="button">一键复制分工约定单发微信群</button>
+      </div>
+
+      <div class="next-card">
+        <div>
+          <div class="next-kicker">下一课预告 · 控风险立规矩</div>
+          <h3 class="next-title">第 4 课：装好六道安全闸，先拿历史旧单据给 AI 做上岗考试</h3>
+          <p class="next-desc">
+            流程顺手跑起来以后，老板最担心的就是出事故：把大客户订单串给别的业务员、群里问业绩造成全员泄密、或者 AI 嘴上说录入成功实际写错客户。下一课给你一套可直接照搬的六道安全闸与四层验收法。
+          </p>
+          <a class="btn-accent" href="/ai-course/lesson-04/">进入第 4 课：控风险立规矩 →</a>
+        </div>
+        <div class="qr-box">
+          <img class="qr-img" src="/images/wechat-qr.jpg" alt="超越产品思维公众号二维码" />
+          <div class="qr-hint">
+            扫码关注 <strong>超越产品思维</strong><br/>回复 <strong>AI落地</strong> 获取全部更新
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="lesson-toast" id="toast">已复制</div>
+</CoursePageShell>
+
+<style is:global>
+  .lesson3-embed {
+    --red-tint: rgba(200, 64, 43, 0.09);
+    --amber: #b36b12;
+    --green: #1f6b52;
+    --green-tint: rgba(31, 107, 82, 0.10);
+    --radius: 4px;
+    line-height: 1.72;
+  }
+  .lesson3-embed .lesson-hero { padding: 32px 0 30px; border-bottom: 1px solid var(--line); }
+  .lesson3-embed .lesson-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-bottom: 14px; font-size: 12.5px; color: var(--mute); }
+  .lesson3-embed .lesson-badge { background: var(--red); color: #fff; padding: 3px 9px; border-radius: 2px; font-weight: 700; font-size: 12px; }
+  .lesson3-embed h1 { margin: 0 0 14px; font-family: var(--font-serif); font-weight: 900; font-size: clamp(1.85rem, 3.6vw, 2.65rem); line-height: 1.24; letter-spacing: -0.01em; }
+  .lesson3-embed .hero-lead { margin: 0; max-width: 760px; font-size: 15.5px; color: var(--body-ink); line-height: 1.8; }
+
+  .lesson3-embed .chapter { padding: 40px 0; border-bottom: 1px solid var(--line); }
+  .lesson3-embed .chapter:last-of-type { border-bottom: none; padding-bottom: 0; }
+  .lesson3-embed .chapter-kicker { font-family: var(--font-label); font-size: 12px; font-weight: 700; color: var(--red); margin-bottom: 6px; letter-spacing: 0.04em; }
+  .lesson3-embed h2 { margin: 0 0 12px; font-family: var(--font-serif); font-size: clamp(1.4rem, 2.4vw, 1.85rem); font-weight: 800; line-height: 1.32; }
+  .lesson3-embed .chapter-intro { margin: 0 0 22px; font-size: 14.5px; color: var(--body-ink); max-width: 780px; }
+  .lesson3-embed .card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+
+  .lesson3-embed .interactive-guide { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 10px 14px; background: rgba(200, 64, 43, 0.06); border: 1px solid rgba(200, 64, 43, 0.22); border-radius: var(--radius); margin-bottom: 16px; font-size: 13px; color: var(--ink); }
+  .lesson3-embed .guide-left { display: inline-flex; align-items: center; gap: 9px; font-weight: 600; }
+  .lesson3-embed .pulse-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--red); position: relative; display: inline-block; flex-shrink: 0; }
+  .lesson3-embed .pulse-dot::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid var(--red); animation: l3Pulse 1.6s ease-out infinite; }
+  @keyframes l3Pulse { 0% { transform: scale(0.75); opacity: 0.85; } 100% { transform: scale(1.9); opacity: 0; } }
+
+  .lesson3-embed .btn-run { appearance: none; border: 1px solid var(--red); background: var(--red); color: #fff; padding: 7px 14px; border-radius: var(--radius); font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: var(--font-body); transition: background 0.15s ease; }
+  .lesson3-embed .btn-run:hover { background: var(--red-deep); }
+  .lesson3-embed .btn-run:disabled { opacity: 0.6; cursor: wait; }
+
+  .lesson3-embed .dual-tracks { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 14px; }
+  .lesson3-embed .track-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; display: grid; gap: 12px; }
+  .lesson3-embed .track-bad { border-top: 3px solid var(--red); }
+  .lesson3-embed .track-good { border-top: 3px solid var(--green); }
+  .lesson3-embed .track-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .lesson3-embed .track-badge { font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 2px; }
+  .lesson3-embed .badge-bad { background: var(--red-tint); color: var(--red-deep); }
+  .lesson3-embed .badge-good { background: var(--green-tint); color: var(--green); }
+  .lesson3-embed .track-stat { font-family: var(--font-label); font-size: 12px; font-weight: 700; color: var(--ink); }
+  .lesson3-embed .track-desc { font-size: 13px; color: var(--body-ink); line-height: 1.55; }
+  .lesson3-embed .track-rail { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .lesson3-embed .rail-step { flex: 1; text-align: center; padding: 10px 6px; background: var(--bg); border: 1.5px solid var(--line); border-radius: 3px; font-size: 12px; font-weight: 700; color: var(--body-ink); transition: all 0.25s ease; }
+  .lesson3-embed .rail-step.active-warn { background: #fff5f3; border-color: var(--red); color: var(--red-deep); transform: scale(1.03); }
+  .lesson3-embed .rail-step.active-ok { background: #f2faf7; border-color: var(--green); color: var(--green); transform: scale(1.03); }
+  .lesson3-embed .rail-arrow { color: var(--mute); font-weight: 700; }
+  .lesson3-embed .track-log { padding: 10px 12px; background: var(--bg); border-radius: 3px; font-size: 12.5px; color: var(--body-ink); min-height: 54px; line-height: 1.55; }
+
+  .lesson3-embed .tradeoff-note { padding: 13px 16px; background: var(--bg); border-left: 3px solid var(--amber); font-size: 13.5px; color: var(--body-ink); }
+
+  /* Report Compare */
+  .lesson3-embed .report-compare { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; align-items: stretch; }
+  .lesson3-embed .phone-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+  .lesson3-embed .phone-heavy { border-top: 3px solid var(--mute); }
+  .lesson3-embed .phone-light { border-top: 3px solid var(--green); }
+  .lesson3-embed .phone-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .lesson3-embed .phone-tag { font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 2px; }
+  .lesson3-embed .tag-bad { background: var(--soft); color: var(--body-ink); }
+  .lesson3-embed .tag-good { background: var(--green-tint); color: var(--green); }
+  .lesson3-embed .phone-rate { font-size: 12px; font-weight: 700; color: var(--red-deep); }
+  .lesson3-embed .phone-rate.is-good { color: var(--green); }
+
+  .lesson3-embed .fake-fields { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .lesson3-embed .fake-field { padding: 8px 10px; background: var(--bg); border: 1px dashed var(--line); border-radius: 3px; font-size: 12px; }
+  .lesson3-embed .fake-field span { display: block; color: var(--ink); font-weight: 600; }
+  .lesson3-embed .fake-field em { font-style: normal; color: var(--mute); font-size: 11px; }
+  .lesson3-embed .phone-foot { margin: auto 0 0; font-size: 13px; color: var(--mute); }
+
+  .lesson3-embed .live-form { display: grid; gap: 12px; }
+  .lesson3-embed .live-field label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 5px; color: var(--ink); }
+  .lesson3-embed .live-field select, .lesson3-embed .live-field input { width: 100%; padding: 9px 13px; border: 1px solid var(--line); border-radius: var(--radius); background-color: #fff; font-size: 13.5px; font-family: var(--font-body); color: var(--ink); }
+  .lesson3-embed .live-field select { appearance: none; -webkit-appearance: none; padding-right: 38px; cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%233a372f' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; background-size: 14px 14px; }
+  .lesson3-embed .btn-submit-demo { appearance: none; border: 1px solid var(--green); background: var(--green); color: #fff; padding: 10px 16px; border-radius: var(--radius); font-size: 13.5px; font-weight: 700; cursor: pointer; font-family: var(--font-body); }
+  .lesson3-embed .btn-submit-demo:hover { opacity: 0.92; }
+
+  .lesson3-embed .auto-brought { padding: 12px 14px; background: var(--green-tint); border: 1px solid rgba(31, 107, 82, 0.25); border-radius: 3px; }
+  .lesson3-embed .auto-title { font-size: 12px; font-weight: 700; color: var(--green); margin-bottom: 8px; }
+  .lesson3-embed .auto-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 12px; font-size: 12.5px; color: var(--ink); }
+
+  /* Boundary Judge */
+  .lesson3-embed .boundary-hud { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .lesson3-embed .hud-item { background: var(--bg); border: 1px solid var(--line); padding: 8px 14px; border-radius: var(--radius); min-width: 140px; }
+  .lesson3-embed .hud-label { font-size: 11.5px; color: var(--mute); display: block; }
+  .lesson3-embed .hud-num { font-family: var(--font-label); font-size: 18px; font-weight: 800; color: var(--ink); }
+  .lesson3-embed .hud-num.good { color: var(--green); }
+
+  .lesson3-embed .boundary-list { display: grid; gap: 10px; }
+  .lesson3-embed .bound-row { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.1fr); gap: 14px; align-items: center; }
+  .lesson3-embed .bound-row.is-right { border-left: 4px solid var(--green); }
+  .lesson3-embed .bound-row.is-wrong { border-left: 4px solid var(--red); }
+  .lesson3-embed .bound-title { font-size: 14.5px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+  .lesson3-embed .bound-sub { font-size: 12.5px; color: var(--mute); }
+  .lesson3-embed .bound-btns { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+  .lesson3-embed .b-btn { padding: 7px 11px; border: 1px solid var(--line); background: var(--bg); color: var(--body-ink); border-radius: 3px; font-size: 12px; font-weight: 600; cursor: pointer; font-family: var(--font-body); }
+  .lesson3-embed .b-btn:hover { border-color: var(--ink); background: #fff; color: var(--ink); }
+  .lesson3-embed .b-btn.pick-auto { background: var(--green); border-color: var(--green); color: #fff; }
+  .lesson3-embed .b-btn.pick-semi { background: var(--dark); border-color: var(--dark); color: #fff; }
+  .lesson3-embed .b-btn.pick-human { background: var(--red); border-color: var(--red); color: #fff; }
+  .lesson3-embed .bound-fb { grid-column: 1 / -1; padding-top: 8px; border-top: 1px dashed var(--line); font-size: 12.5px; color: var(--body-ink); }
+
+  .lesson3-embed .verdict-box { padding: 13px 16px; background: var(--bg); border-left: 3px solid var(--green); border-radius: 2px; font-size: 13.5px; color: var(--body-ink); }
+
+  /* Form */
+  .lesson3-embed .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 16px; }
+  .lesson3-embed .field label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; color: var(--ink); }
+  .lesson3-embed .field select, .lesson3-embed .field input { width: 100%; padding: 10px 14px; border: 1px solid var(--line); border-radius: var(--radius); background-color: #fff; font-size: 13.5px; font-family: var(--font-body); color: var(--ink); }
+  .lesson3-embed .field select:focus, .lesson3-embed .field input:focus { outline: none; border-color: var(--ink); }
+  .lesson3-embed .field select { appearance: none; -webkit-appearance: none; -moz-appearance: none; padding-right: 40px; cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%233a372f' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; background-size: 14px 14px; }
+  .lesson3-embed .charter-preview { background: #fff; border: 1px solid var(--line); padding: 16px; font-family: var(--font-label); font-size: 12.5px; line-height: 1.75; white-space: pre-wrap; margin-bottom: 14px; border-radius: 3px; }
+  .lesson3-embed .btn-primary { appearance: none; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); padding: 10px 18px; font-size: 13.5px; font-weight: 600; border-radius: var(--radius); cursor: pointer; font-family: var(--font-body); }
+  .lesson3-embed .btn-primary:hover { background: var(--red); border-color: var(--red); }
+
+  .lesson3-embed .next-card { margin-top: 28px; background: var(--dark); color: var(--paper); border-radius: var(--radius); padding: 28px; display: grid; grid-template-columns: 1.55fr 0.85fr; gap: 24px; align-items: center; }
+  .lesson3-embed .next-kicker { font-size: 12px; color: #e69d8f; font-weight: 600; margin-bottom: 8px; }
+  .lesson3-embed .next-title { margin: 0 0 10px; font-family: var(--font-serif); font-size: 21px; font-weight: 800; line-height: 1.38; color: #f7f6f2; }
+  .lesson3-embed .next-desc { margin: 0 0 16px; font-size: 13.5px; color: rgba(247, 246, 242, 0.84); }
+  .lesson3-embed .btn-accent { appearance: none; border: 1px solid var(--red); background: var(--red); color: #fff; padding: 10px 16px; font-size: 13.5px; font-weight: 600; border-radius: var(--radius); text-decoration: none; display: inline-block; }
+  .lesson3-embed .btn-accent:hover { background: var(--red-deep); color: #fff; }
+  .lesson3-embed .qr-box { background: rgba(247, 246, 242, 0.06); border: 1px solid rgba(247, 246, 242, 0.16); border-radius: var(--radius); padding: 16px; text-align: center; }
+  .lesson3-embed .qr-img { width: 132px; height: 132px; object-fit: cover; border-radius: 3px; background: #fff; padding: 4px; display: block; margin: 0 auto 10px; }
+  .lesson3-embed .qr-hint { font-size: 12.5px; color: rgba(247, 246, 242, 0.82); line-height: 1.55; }
+
+  .lesson-toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px); background: var(--dark); color: var(--paper); padding: 10px 18px; border-radius: 4px; font-size: 13px; opacity: 0; pointer-events: none; transition: all 0.22s ease; z-index: 80; }
+  .lesson-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 860px) {
+    .lesson3-embed .dual-tracks, .lesson3-embed .report-compare, .lesson3-embed .bound-row, .lesson3-embed .form-grid, .lesson3-embed .next-card { grid-template-columns: 1fr; }
+    .lesson3-embed .bound-btns { justify-content: flex-start; }
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    const $ = (id) => document.getElementById(id);
+    const SESSION_ID = 'l3_' + Math.random().toString(36).slice(2, 10);
+
+    function track(eventName, extra) {
+      if (!/^https?:$/.test(window.location.protocol)) return;
+      const payload = JSON.stringify({
+        source: 'lesson-03', event: eventName, sid: SESSION_ID,
+        mobile: window.innerWidth <= 768, extra: extra || ''
+      });
+      try {
+        if (navigator.sendBeacon) navigator.sendBeacon('/api/diagnosis-track', new Blob([payload], { type: 'application/json' }));
+      } catch (_) {}
+    }
+
+    // ===== 实验 1：双轨出货模拟器 =====
+    let simTimers = [];
+    function clearSim() {
+      simTimers.forEach(clearTimeout);
+      simTimers = [];
+      ['syncS1', 'syncS2', 'syncS3', 'asyncS1', 'asyncS2', 'asyncS3'].forEach(id => {
+        $(id).className = 'rail-step';
+      });
+      $('statSync').textContent = '司机平均等待：待测';
+      $('statAsync').textContent = '司机平均等待：待测';
+      $('logSync').textContent = '点击上方「模拟 3 辆货车集中出货」观察同步阻塞过程';
+      $('logAsync').textContent = '点击上方「模拟 3 辆货车集中出货」观察异步分流效果';
+      $('btnRunDelivery').disabled = false;
+    }
+
+    $('btnRunDelivery').addEventListener('click', () => {
+      clearSim();
+      $('btnRunDelivery').disabled = true;
+      track('delivery_sim_run');
+
+      // 异步轨道几乎立刻放行
+      $('asyncS1').className = 'rail-step active-ok';
+      $('logAsync').innerHTML = '<strong>00:05 秒：</strong>仓库照原有表格选料号、填数量，3 张送货单连续秒打印完成。';
+      $('syncS1').className = 'rail-step active-warn';
+      $('logSync').innerHTML = '<strong>00:15 秒：</strong>仓库正在逐条录出库台账，3 位货车司机已在仓库门口排队等候。';
+
+      simTimers.push(setTimeout(() => {
+        $('asyncS1').className = 'rail-step';
+        $('asyncS2').className = 'rail-step active-ok';
+        $('statAsync').textContent = '司机平均等待：12 秒';
+        $('logAsync').innerHTML = '<strong>00:12 秒：</strong>3 位司机全部拿单发车！送货单文件已静默存入指定文件夹。';
+
+        $('syncS1').className = 'rail-step';
+        $('syncS2').className = 'rail-step active-warn';
+        $('logSync').innerHTML = '<strong>01:40 秒：</strong>AI 解析第 2 单模板超时重试，打印机无响应，门口货车堵成一排。';
+      }, 1100));
+
+      simTimers.push(setTimeout(() => {
+        $('asyncS2').className = 'rail-step';
+        $('asyncS3').className = 'rail-step active-ok';
+        $('logAsync').innerHTML = '<strong>整点后台定时触发：</strong>WorkBuddy 自动读取 3 份送货单写入出库台账，1 处缺失规格已弹给文员补录。现场零卡顿。';
+
+        $('syncS2').className = 'rail-step';
+        $('syncS3').className = 'rail-step active-warn';
+        $('statSync').textContent = '司机平均等待：6 分 20 秒';
+        $('logSync').innerHTML = '<strong>06:20 秒：</strong>仓库被迫重启工具改手工补打，员工吐槽系统越改越麻烦，第二天直接弃用。';
+        $('btnRunDelivery').disabled = false;
+      }, 2600));
+    });
+    $('btnResetDelivery').addEventListener('click', clearSim);
+
+    // ===== 实验 2：车间报工 2 项自动带出 =====
+    const SKU_META = {
+      'P-101-BK': { name: '12V 电源外壳上盖', color: '黑色阻燃 ABS', client: '华泰电子 · A-01', stock: 320 },
+      'P-102-BK': { name: '12V 电源外壳下盖', color: '黑色阻燃 ABS', client: '华泰电子 · A-02', stock: 380 },
+      'P-205-WH': { name: '国标三孔插座下盖', color: '白色 PC 料', client: '明远电器 · MY-309', stock: 540 }
+    };
+
+    function renderAutoBrought(submitted) {
+      const sku = $('demoSku').value;
+      const qty = Math.max(1, Number($('demoQty').value) || 0);
+      const meta = SKU_META[sku];
+      const nowStr = new Date().toLocaleTimeString('zh-CN', { hour12: false, hour: '2-digit', minute: '2-digit' });
+      const newStock = submitted ? meta.stock + qty : meta.stock;
+      $('autoGrid').innerHTML = `
+        <div><strong>标准名称：</strong>${meta.name}</div>
+        <div><strong>规格材质：</strong>${meta.color}</div>
+        <div><strong>对应客户：</strong>${meta.client}</div>
+        <div><strong>提交时间：</strong>今日 ${nowStr} 自动记账</div>
+        <div style="grid-column:1/-1;"><strong>最新可用库存：</strong>${submitted ? `${meta.stock} + ${qty} = <span style="color:#1f6b52;font-weight:800;">${newStock} 个，老板手机立即可查</span>` : `当前 ${meta.stock} 个，点上方提交自动累加`}</div>
+      `;
+    }
+    $('demoSku').addEventListener('change', () => renderAutoBrought(false));
+    $('demoQty').addEventListener('input', () => renderAutoBrought(false));
+    $('btnDemoReport').addEventListener('click', () => {
+      renderAutoBrought(true);
+      showToast('报工已提交，底表自动补齐 5 项字段并更新库存');
+      track('demo_report_submit', $('demoSku').value);
+    });
+
+    // ===== 实验 3：自动/人工边界裁决台 =====
+    const BOUNDARY_ITEMS = [
+      { id: 0, title: '常规一对一订单扣减库存', sub: '占全厂 90% 订单，客户料号与厂内产品关系已由负责人确认', ans: 'auto', reason: '高频、规则确定、关系表已验真，直接走全自动最省人力。' },
+      { id: 1, title: '一料多品套装订单拆分库存', sub: '占全厂约 10%，客户一个料号同时包含厂内上盖和下盖两个产品', ans: 'semi', reason: '硬做全自动成本翻倍还爱错扣。自动生成带原订单号与候选料号的待复核卡片，交人工 10 秒拆完性价比最高。' },
+      { id: 2, title: '生产异常可能延期，如何向客户解释交期', sub: '涉及客户关系维护、赔付协商与是否插单赶工', ans: 'human', reason: 'AI 查出延期风险后立刻停手并推送给业务员，怎么谈新交期必须交给人来决定。' },
+      { id: 3, title: '智能体关键设备配置与参数写入', sub: '相对低频，但一旦模型调错工具会导致现场设备配置失败', ans: 'auto', reason: '这类关键动作不应放任 Agent 自由挑选工具，应收敛成确定性固定流程一步步执行，用少量确认步骤换绝对稳定。' },
+      { id: 4, title: '送货单字段缺失或识别不清的条目', sub: '每小时定时读取送货单时，偶尔碰到手写备注或新客户简称', ans: 'semi', reason: 'AI 把能识别的字段先入表，缺失部分保留原文件链接标记待补充，交文员统一补齐，绝不让 AI 瞎猜入账。' }
+    ];
+    const boundPicks = {};
+
+    function renderBoundary() {
+      const done = Object.keys(boundPicks).length;
+      let right = 0;
+      BOUNDARY_ITEMS.forEach(item => { if (boundPicks[item.id] === item.ans) right++; });
+      $('boundDone').textContent = `${done} / 5`;
+      $('boundScore').textContent = done ? `${right} / 5 符合一线取舍` : '待裁决';
+      $('boundScore').className = 'hud-num' + (right === 5 ? ' good' : '');
+
+      $('boundaryList').innerHTML = BOUNDARY_ITEMS.map(item => {
+        const pick = boundPicks[item.id];
+        const rowCls = !pick ? '' : (pick === item.ans ? ' is-right' : ' is-wrong');
+        return `
+          <div class="bound-row${rowCls}">
+            <div>
+              <div class="bound-title">${item.title}</div>
+              <div class="bound-sub">${item.sub}</div>
+            </div>
+            <div class="bound-btns">
+              <button class="b-btn ${pick === 'auto' ? 'pick-auto' : ''}" data-id="${item.id}" data-act="auto" type="button">确定性自动</button>
+              <button class="b-btn ${pick === 'semi' ? 'pick-semi' : ''}" data-id="${item.id}" data-act="semi" type="button">半自动转复核</button>
+              <button class="b-btn ${pick === 'human' ? 'pick-human' : ''}" data-id="${item.id}" data-act="human" type="button">必须人工拍板</button>
+            </div>
+            ${pick ? `<div class="bound-fb"><strong>${pick === item.ans ? '取舍精准：' : '实战建议：'}</strong>${item.reason}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+    $('boundaryList').addEventListener('click', (e) => {
+      const btn = e.target.closest('.b-btn');
+      if (!btn) return;
+      boundPicks[Number(btn.dataset.id)] = btn.dataset.act;
+      renderBoundary();
+      track('boundary_pick', `${btn.dataset.id}:${btn.dataset.act}`);
+    });
+    $('btnBoundStandard').addEventListener('click', () => {
+      BOUNDARY_ITEMS.forEach(item => { boundPicks[item.id] = item.ans; });
+      renderBoundary();
+      track('boundary_standard');
+    });
+    $('btnBoundReset').addEventListener('click', () => {
+      Object.keys(boundPicks).forEach(k => delete boundPicks[k]);
+      renderBoundary();
+    });
+
+    // ===== 实操产出 =====
+    function renderRule() {
+      const text = [
+        '【第一条 AI 业务线 · 人机分工与异步约定单】',
+        '----------------------------------------',
+        `1. 现场优先动作：${$('selFastAction').value}`,
+        `2. 后台异步节奏：${$('selSyncFreq').value}`,
+        `3. 异常复核承接：${$('inpExceptionOwner').value.trim() || '待指定复核人'}`,
+        `4. 上线核对标准：${$('inpVerifyRule').value.trim() || '待补充核对样本'}`,
+        '----------------------------------------',
+        '现场铁律：',
+        '- 绝不为了追求图纸全自动拖慢现场发车或逼工人填复杂表单。',
+        '- 定时同步存在时间差，急单查库存需结合原单据核实。',
+        '- 待复核记录必须附带原单号与候选料号，让人 10 秒看懂怎么拆。',
+        '方法参考：文钊先生 · 公众号「超越产品思维」'
+      ].join('\n');
+      $('rulePreview').textContent = text;
+      return text;
+    }
+    ['selFastAction', 'selSyncFreq', 'inpExceptionOwner', 'inpVerifyRule'].forEach(id => {
+      $(id).addEventListener('input', renderRule);
+      $(id).addEventListener('change', renderRule);
+    });
+
+    function showToast(msg) {
+      const t = $('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    $('btnCopyRule').addEventListener('click', () => {
+      const text = renderRule();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('已复制分工约定单，可直接发微信群'));
+      }
+      track('copy_rule');
+    });
+
+    $('btnFullscreen').addEventListener('click', () => {
+      document.body.classList.add('fullscreen-mode');
+      showToast('已进入全屏，点右下角或按 ESC 退出');
+    });
+    $('btnExitFullscreen').addEventListener('click', () => document.body.classList.remove('fullscreen-mode'));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') document.body.classList.remove('fullscreen-mode');
+    });
+
+    renderAutoBrought(false);
+    renderBoundary();
+    renderRule();
+    track('pageview');
+  })();
+</script>

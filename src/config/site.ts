@@ -1,7 +1,7 @@
 export const site = {
-  name: 'Aven Huang',
-  englishName: 'Aven Huang · Digital Studio',
-  author: 'Aven Huang',
+  name: '文钊先生',
+  englishName: '文钊先生 · Digital Studio',
+  author: '文钊先生',
   positioning: '关注企业 AI 落地的产品研究者与创造者',
   heroLabel: '产品研究者 / 创造者',
   heroMeta: ['产品研究者 / 创造者', '广州', '2025 — 企业 AI'],
@@ -26,6 +26,7 @@ export const navigation = [
   { label: '开源', href: '/studio/' },
   { label: '文章', href: '/writing/' },
   { label: '行研', href: '/research/' },
+  { label: '实战', href: '/ai-course/' },
   { label: '茶舍', href: '/teahouse/', optional: true },
   { label: '关于', href: '/about/', optional: true },
 ];

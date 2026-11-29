@@ -1,0 +1,450 @@
+---
+import CoursePageShell from '../../../components/CoursePageShell.astro';
+---
+<CoursePageShell
+  title="第 5 课：搞定员工配合 · 企业 AI 业务流落地实战"
+  description="效率提了 8 倍，怎么防止老员工抵触藏经验？通过棘轮效应 30 天组织推演、老师傅经验加工台与老板启动会讲话提纲，让一线真心配合。"
+  backLabel="实战目录"
+  backHref="/ai-course/"
+  peerLabel="下一课：30 天施工图"
+  peerHref="/ai-course/lesson-06/"
+  locked
+>
+  <div class="lesson5-embed">
+    <section class="lesson-hero">
+      <div class="lesson-meta">
+        <span class="lesson-badge">第 5 课 · 搞定员工配合</span>
+        <span>预计动手体验 10 分钟</span>
+        <span>主理人：文钊先生</span>
+      </div>
+      <h1>效率提了 8 倍，怎么防止老员工抵触藏经验？</h1>
+      <p class="hero-lead">
+        工具再顺手、底表再干净，最懂业务的老师傅和老销售不配合，项目依然会半途而废。原因不在员工懒，在于人性里的棘轮效应：如果大家担心把看家本事教给 AI 以后自己反而更危险，谁会掏心窝子配合？这一课带你把人心和激励算明白。
+      </p>
+    </section>
+
+    <!-- 实验一：组织配合度 30 天推演模拟器 -->
+    <section class="chapter">
+      <div class="chapter-kicker">实验 01 · 组织博弈推演</div>
+      <h2>三种推进方式，30 天后车间与销售团队会变成什么样？</h2>
+      <p class="chapter-intro">
+        假设车间一项原本 8 小时的排障与报表活，用上 AI 后 1 小时就能干完。点击切换下面 3 种老板推进策略，观察 30 天后员工真实配合度与知识库质量的走势差别。
+      </p>
+
+      <div class="card">
+        <div class="interactive-guide">
+          <span class="guide-left">
+            <span class="pulse-dot"></span>
+            <span>交互提示：点击切换下方 3 种老板推进策略，对比 30 天内的员工配合度与数据真实度</span>
+          </span>
+        </div>
+
+        <div class="strategy-tabs" id="strategyTabs"></div>
+        <div class="sim-dashboard" id="simDashboard"></div>
+      </div>
+    </section>
+
+    <!-- 实验二：原始工单变可信知识 -->
+    <section class="chapter">
+      <div class="chapter-kicker">实验 02 · 不增加一线负担沉淀经验</div>
+      <h2>为什么别叫「经验采集系统」，要叫「AI 工友先帮员工减负」？</h2>
+      <p class="chapter-intro">
+        让老师傅修完设备再手写一份经验总结，天天填一定抵触。把顺序反过来：先帮他自动写日报、自动归档工单，再顺手补一句情境条件。点击下方卡片，看一张潦草工单怎么变成 AI 真正能安全复用的可信知识。
+      </p>
+
+      <div class="card">
+        <div class="step-switcher" id="kbSteps">
+          <button class="kb-btn active" data-step="0" type="button">第 1 步 · 原始工单记录</button>
+          <button class="kb-btn" data-step="1" type="button">第 2 步 · AI 工友顺手补条件</button>
+          <button class="kb-btn" data-step="2" type="button">第 3 步 · 验真后进入可信库</button>
+        </div>
+        <div class="kb-stage" id="kbStage"></div>
+      </div>
+    </section>
+
+    <!-- 判断三：不同经营阶段老板怎么把账讲透 -->
+    <section class="chapter">
+      <div class="chapter-kicker">判断 03 · 坦诚面对利益分配</div>
+      <h2>省出来的时间归谁？三种企业处境下的务实说法</h2>
+      <p class="chapter-intro">
+        只喊降本增效不谈安排，员工一定会往最坏的地方想。点击切换公司当前所处的真实经营阶段，查看最稳妥的管理沟通方式。
+      </p>
+
+      <div class="card">
+        <div class="stage-tabs" id="stageTabs"></div>
+        <div class="stage-detail" id="stageDetail"></div>
+      </div>
+    </section>
+
+    <!-- 实操产出：启动会讲话提纲与激励约定 -->
+    <section class="chapter">
+      <div class="chapter-kicker">实操产出 · 带进周会直接讲</div>
+      <h2>生成《内部 AI 推进启动会 5 分钟讲话提纲》</h2>
+      <p class="chapter-intro">
+        把「先帮一线省哪项苦活」「经验谁贡献算谁功劳」「省出时间怎么安排」三句话提前定清楚，开会照着讲，团队心里立刻踏实一半。
+      </p>
+
+      <div class="card">
+        <div class="form-grid">
+          <div class="field">
+            <label for="selGift">上线第 1 周先帮一线省掉什么苦活</label>
+            <select id="selGift">
+              <option value="自动生成每日生产/跟单日报，不用下班后再手工抄表">自动生成每日生产/跟单日报，不用下班后再手工抄表</option>
+              <option value="自动整理交接班记录与历史故障检索，少靠人脑硬记">自动整理交接班记录与历史故障检索，少靠人脑硬记</option>
+              <option value="自动分流常规查单问答，把高意向大单留给老业务员谈">自动分流常规查单问答，把高意向大单留给老业务员谈</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="selReward">经验贡献与提效后的明确激励</label>
+            <select id="selReward">
+              <option value="经验条目标注贡献人署名，被团队复用计入季度技能奖金">经验条目标注贡献人署名，被团队复用计入季度技能奖金</option>
+              <option value="效率提高后优先减少无效加班，业绩增量按原提成比例照发">效率提高后优先减少无效加班，业绩增量按原提成比例照发</option>
+              <option value="挑选带头跑通流程的骨干担任内部培训师，给予岗位津贴与晋升优先">挑选带头跑通流程的骨干担任内部培训师，给予岗位津贴与晋升优先</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="inpPilotTeam">第一批先选哪个小团队试点</label>
+            <input type="text" id="inpPilotTeam" value="1 名配合度高的车间领班 + 2 名核心跟单业务员" />
+          </div>
+          <div class="field">
+            <label for="inpPromise">老板当面立下的一句定心承诺</label>
+            <input type="text" id="inpPromise" value="前 3 个月试点期不因提效拔高基础考核指标，先跑顺再一起分增量" />
+          </div>
+        </div>
+
+        <pre class="charter-preview" id="speechPreview"></pre>
+        <button class="btn-primary" id="btnCopySpeech" type="button">一键复制讲话提纲</button>
+      </div>
+
+      <div class="next-card">
+        <div>
+          <div class="next-kicker">最后一课 · 30 天落地施工图</div>
+          <h3 class="next-title">第 6 课：自己干怎么排期？找外部服务商怎么防坑验收？</h3>
+          <p class="next-desc">
+            前面 5 课已经把算账、底表、现场、安全与人心全部打通。最后一课把所有动作打包成 30 天四阶段排期表、服务商防坑 12 问红绿灯自查器，以及一份可直接拿回去执行的一页纸总书。
+          </p>
+          <a class="btn-accent" href="/ai-course/lesson-06/">进入第 6 课：30 天施工图 →</a>
+        </div>
+        <div class="qr-box">
+          <img class="qr-img" src="/images/wechat-qr.jpg" alt="超越产品思维公众号二维码" />
+          <div class="qr-hint">
+            扫码关注 <strong>超越产品思维</strong><br/>回复 <strong>AI落地</strong> 获取全套模板
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="lesson-toast" id="toast">已复制</div>
+</CoursePageShell>
+
+<style is:global>
+  .lesson5-embed {
+    --red-tint: rgba(200, 64, 43, 0.09);
+    --amber: #b36b12;
+    --green: #1f6b52;
+    --green-tint: rgba(31, 107, 82, 0.10);
+    --radius: 4px;
+    line-height: 1.72;
+  }
+  .lesson5-embed .lesson-hero { padding: 32px 0 30px; border-bottom: 1px solid var(--line); }
+  .lesson5-embed .lesson-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-bottom: 14px; font-size: 12.5px; color: var(--mute); }
+  .lesson5-embed .lesson-badge { background: var(--red); color: #fff; padding: 3px 9px; border-radius: 2px; font-weight: 700; font-size: 12px; }
+  .lesson5-embed h1 { margin: 0 0 14px; font-family: var(--font-serif); font-weight: 900; font-size: clamp(1.85rem, 3.6vw, 2.65rem); line-height: 1.24; letter-spacing: -0.01em; }
+  .lesson5-embed .hero-lead { margin: 0; max-width: 760px; font-size: 15.5px; color: var(--body-ink); line-height: 1.8; }
+
+  .lesson5-embed .chapter { padding: 40px 0; border-bottom: 1px solid var(--line); }
+  .lesson5-embed .chapter:last-of-type { border-bottom: none; padding-bottom: 0; }
+  .lesson5-embed .chapter-kicker { font-family: var(--font-label); font-size: 12px; font-weight: 700; color: var(--red); margin-bottom: 6px; letter-spacing: 0.04em; }
+  .lesson5-embed h2 { margin: 0 0 12px; font-family: var(--font-serif); font-size: clamp(1.4rem, 2.4vw, 1.85rem); font-weight: 800; line-height: 1.32; }
+  .lesson5-embed .chapter-intro { margin: 0 0 22px; font-size: 14.5px; color: var(--body-ink); max-width: 780px; }
+  .lesson5-embed .card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+
+  .lesson5-embed .interactive-guide { display: flex; align-items: center; padding: 10px 14px; background: rgba(200, 64, 43, 0.06); border: 1px solid rgba(200, 64, 43, 0.22); border-radius: var(--radius); margin-bottom: 16px; font-size: 13px; color: var(--ink); }
+  .lesson5-embed .guide-left { display: inline-flex; align-items: center; gap: 9px; font-weight: 600; }
+  .lesson5-embed .pulse-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--red); position: relative; display: inline-block; flex-shrink: 0; }
+  .lesson5-embed .pulse-dot::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid var(--red); animation: l5Pulse 1.6s ease-out infinite; }
+  @keyframes l5Pulse { 0% { transform: scale(0.75); opacity: 0.85; } 100% { transform: scale(1.9); opacity: 0; } }
+
+  .lesson5-embed .strategy-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+  .lesson5-embed .st-tab { padding: 14px; text-align: left; background: var(--bg); border: 1.5px solid var(--line); border-radius: var(--radius); cursor: pointer; font-family: var(--font-body); }
+  .lesson5-embed .st-tab:hover { border-color: var(--ink); background: #fff; }
+  .lesson5-embed .st-tab.active { background: var(--dark); border-color: var(--dark); color: var(--paper); }
+  .lesson5-embed .st-sub { display: block; margin-top: 4px; font-size: 12px; color: var(--mute); }
+  .lesson5-embed .st-tab.active .st-sub { color: rgba(247, 246, 242, 0.75); }
+
+  .lesson5-embed .sim-dashboard { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; display: grid; gap: 16px; }
+  .lesson5-embed .bar-pair { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .lesson5-embed .bar-box { padding: 14px; background: var(--bg); border-radius: 3px; }
+  .lesson5-embed .bar-head { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 8px; }
+  .lesson5-embed .bar-track { height: 10px; background: var(--soft); border-radius: 999px; overflow: hidden; }
+  .lesson5-embed .bar-fill { height: 100%; transition: width 0.35s ease; }
+  .lesson5-embed .voice-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .lesson5-embed .voice-card { padding: 12px 14px; background: var(--bg); border-left: 3px solid var(--ink); font-size: 13px; color: var(--body-ink); }
+  .lesson5-embed .voice-card strong { display: block; color: var(--ink); margin-bottom: 4px; }
+
+  /* KB Step */
+  .lesson5-embed .step-switcher { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+  .lesson5-embed .kb-btn { padding: 11px 14px; background: var(--bg); border: 1.5px solid var(--line); border-radius: var(--radius); font-size: 13px; font-weight: 700; color: var(--ink); cursor: pointer; font-family: var(--font-body); }
+  .lesson5-embed .kb-btn:hover { border-color: var(--ink); background: #fff; }
+  .lesson5-embed .kb-btn.active { background: var(--dark); border-color: var(--dark); color: var(--paper); }
+  .lesson5-embed .kb-stage { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+  .lesson5-embed .kb-meta { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px; }
+  .lesson5-embed .kb-field { padding: 10px 12px; background: var(--bg); border-radius: 3px; font-size: 13px; }
+  .lesson5-embed .kb-field strong { display: block; font-size: 11.5px; color: var(--mute); margin-bottom: 3px; }
+
+  /* Stage Tabs */
+  .lesson5-embed .stage-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+  .lesson5-embed .stage-tab { padding: 12px 14px; text-align: left; background: var(--bg); border: 1.5px solid var(--line); border-radius: var(--radius); cursor: pointer; font-family: var(--font-body); font-weight: 700; font-size: 13.5px; }
+  .lesson5-embed .stage-tab.active { background: var(--dark); border-color: var(--dark); color: var(--paper); }
+  .lesson5-embed .stage-detail { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+
+  /* Form */
+  .lesson5-embed .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 16px; }
+  .lesson5-embed .field label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; color: var(--ink); }
+  .lesson5-embed .field select, .lesson5-embed .field input { width: 100%; padding: 10px 14px; border: 1px solid var(--line); border-radius: var(--radius); background-color: #fff; font-size: 13.5px; font-family: var(--font-body); color: var(--ink); }
+  .lesson5-embed .field select { appearance: none; -webkit-appearance: none; -moz-appearance: none; padding-right: 40px; cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%233a372f' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; background-size: 14px 14px; }
+  .lesson5-embed .charter-preview { background: #fff; border: 1px solid var(--line); padding: 16px; font-family: var(--font-label); font-size: 12.5px; line-height: 1.75; white-space: pre-wrap; margin-bottom: 14px; border-radius: 3px; }
+  .lesson5-embed .btn-primary { appearance: none; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); padding: 10px 18px; font-size: 13.5px; font-weight: 600; border-radius: var(--radius); cursor: pointer; font-family: var(--font-body); }
+  .lesson5-embed .btn-primary:hover { background: var(--red); border-color: var(--red); }
+
+  .lesson5-embed .next-card { margin-top: 28px; background: var(--dark); color: var(--paper); border-radius: var(--radius); padding: 28px; display: grid; grid-template-columns: 1.55fr 0.85fr; gap: 24px; align-items: center; }
+  .lesson5-embed .next-kicker { font-size: 12px; color: #e69d8f; font-weight: 600; margin-bottom: 8px; }
+  .lesson5-embed .next-title { margin: 0 0 10px; font-family: var(--font-serif); font-size: 21px; font-weight: 800; line-height: 1.38; color: #f7f6f2; }
+  .lesson5-embed .next-desc { margin: 0 0 16px; font-size: 13.5px; color: rgba(247, 246, 242, 0.84); }
+  .lesson5-embed .btn-accent { appearance: none; border: 1px solid var(--red); background: var(--red); color: #fff; padding: 10px 16px; font-size: 13.5px; font-weight: 600; border-radius: var(--radius); text-decoration: none; display: inline-block; }
+  .lesson5-embed .btn-accent:hover { background: var(--red-deep); color: #fff; }
+  .lesson5-embed .qr-box { background: rgba(247, 246, 242, 0.06); border: 1px solid rgba(247, 246, 242, 0.16); border-radius: var(--radius); padding: 16px; text-align: center; }
+  .lesson5-embed .qr-img { width: 132px; height: 132px; object-fit: cover; border-radius: 3px; background: #fff; padding: 4px; display: block; margin: 0 auto 10px; }
+  .lesson5-embed .qr-hint { font-size: 12.5px; color: rgba(247, 246, 242, 0.82); line-height: 1.55; }
+
+  .lesson-toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px); background: var(--dark); color: var(--paper); padding: 10px 18px; border-radius: 4px; font-size: 13px; opacity: 0; pointer-events: none; transition: all 0.22s ease; z-index: 80; }
+  .lesson-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 860px) {
+    .lesson5-embed .strategy-tabs, .lesson5-embed .bar-pair, .lesson5-embed .voice-grid, .lesson5-embed .step-switcher, .lesson5-embed .kb-meta, .lesson5-embed .stage-tabs, .lesson5-embed .form-grid, .lesson5-embed .next-card { grid-template-columns: 1fr; }
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    const $ = (id) => document.getElementById(id);
+    const SESSION_ID = 'l5_' + Math.random().toString(36).slice(2, 10);
+
+    function track(eventName, extra) {
+      if (!/^https?:$/.test(window.location.protocol)) return;
+      const payload = JSON.stringify({
+        source: 'lesson-05', event: eventName, sid: SESSION_ID,
+        mobile: window.innerWidth <= 768, extra: extra || ''
+      });
+      try {
+        if (navigator.sendBeacon) navigator.sendBeacon('/api/diagnosis-track', new Blob([payload], { type: 'application/json' }));
+      } catch (_) {}
+    }
+
+    // ===== 实验 1：组织博弈推演 =====
+    const STRATEGIES = [
+      {
+        id: 0, name: '策略 A · 强推「经验采集系统」', sub: '要求修完设备、跟完单必须手填总结表',
+        coop: 18, quality: 22, color: '#c8402b',
+        masterVoice: '车间老师傅内心：「天天忙着保产线，修完还要写八百字总结，这是想把我的手艺掏空好换新人吧？随便写两句应付完事。」',
+        salesVoice: '金牌老销售内心：「客户关系是我跑出来的，全录进去明天考核指标翻倍怎么办？重要客户还是记自己本子上安全。」',
+        verdict: '30 天结果：系统里堆满敷衍了事的废话，AI 学不到真本事，一线怨气越来越大。'
+      },
+      {
+        id: 1, name: '策略 B · 口头号召降本增效', sub: '发了账号催着用，但绝口不提省下时间归谁',
+        coop: 42, quality: 38, color: '#b36b12',
+        masterVoice: '车间老师傅内心：「听说隔壁班组提效后指标直接涨了一半，还是别表现太快，保持原节奏最稳妥。」',
+        salesVoice: '金牌老销售内心：「老板光说用 AI 提效，省下来的时间是减加班还是裁一半人？先观望一阵再说。」',
+        verdict: '30 天结果：典型棘轮效应发作，最懂业务的人变成阻力最大的人，工具只用来润色无关痛痒的周报。'
+      },
+      {
+        id: 2, name: '策略 C · 先减负 + 透明分利约定', sub: '上线 AI 工友先省掉日报抄表，署名复用发奖金',
+        coop: 86, quality: 89, color: '#1f6b52',
+        masterVoice: '车间老师傅反馈：「以前下班还得手写一页纸日报，现在发两句语音 AI 帮我生成好了，顺手录条排障判断被徒弟用到还能拿技能奖，挺实在。」',
+        salesVoice: '金牌老销售反馈：「常规查进度交给 AI 挡掉了大半杂活，我腾出时间专盯大单，提成反倒涨了，愿意把常见问题喂给系统。」',
+        verdict: '30 天结果：员工先尝到省力甜头，又吃下定心丸，高质量的一线判断开始持续沉淀成企业可信知识。'
+      }
+    ];
+
+    let activeStrategy = 0;
+    function renderStrategies() {
+      $('strategyTabs').innerHTML = STRATEGIES.map(s => `
+        <button class="st-tab ${s.id === activeStrategy ? 'active' : ''}" data-sid="${s.id}" type="button">
+          <strong style="font-size:13.5px;">${s.name}</strong>
+          <span class="st-sub">${s.sub}</span>
+        </button>
+      `).join('');
+
+      const cur = STRATEGIES[activeStrategy];
+      $('simDashboard').innerHTML = `
+        <div class="bar-pair">
+          <div class="bar-box">
+            <div class="bar-head"><span>30 天后员工真实配合度</span><strong style="color:${cur.color};">${cur.coop}%</strong></div>
+            <div class="bar-track"><div class="bar-fill" style="width:${cur.coop}%;background:${cur.color};"></div></div>
+          </div>
+          <div class="bar-box">
+            <div class="bar-head"><span>沉淀数据与知识可信度</span><strong style="color:${cur.color};">${cur.quality}%</strong></div>
+            <div class="bar-track"><div class="bar-fill" style="width:${cur.quality}%;background:${cur.color};"></div></div>
+          </div>
+        </div>
+        <div class="voice-grid">
+          <div class="voice-card"><strong>一线老师傅视角</strong>${cur.masterVoice}</div>
+          <div class="voice-card"><strong>核心老销售视角</strong>${cur.salesVoice}</div>
+        </div>
+        <div style="padding:12px 14px;background:var(--bg);border-left:3px solid ${cur.color};font-size:13.5px;font-weight:600;color:var(--ink);">
+          ${cur.verdict}
+        </div>
+      `;
+    }
+    $('strategyTabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('.st-tab');
+      if (!btn) return;
+      activeStrategy = Number(btn.dataset.sid);
+      renderStrategies();
+      track('strategy_pick', String(activeStrategy));
+    });
+
+    // ===== 实验 2：工单变可信知识 =====
+    const KB_STEPS = [
+      {
+        title: '原始维修工单 · 看似有记录，其实根本无法复用',
+        quote: '「3 号注塑机异响，检查后紧固底座螺栓，设备恢复运行。」',
+        fields: [
+          ['缺了什么', '不知道当时是什么频率的异响、什么模具和温度工况'],
+          ['缺了什么', '不知道为什么先查螺栓、排除了哪些油路或电机原因'],
+          ['直接喂给 AI 的后果', '下次另一种原因异响，AI 也照搬建议拧螺栓，可能引发严重停机'],
+          ['核心结论', '企业有数据记录，绝不等于拥有了可信知识']
+        ]
+      },
+      {
+        title: 'AI 工友介入 · 先帮老师傅写完日报，再语音顺手追问 2 句',
+        quote: 'AI 工友已自动汇总完本班维修日报，顺口问了一句：「陈师傅，今天 3 号机那声闷响怎么一眼判断是底座松动而非油泵问题？」师傅回了一段 15 秒语音。',
+        fields: [
+          ['零额外填报负担', '日报和工单已自动生成，师傅不用多填一张表'],
+          ['情境条件补齐', '高模温连续跑 8 小时后出现低频闷响，油压表读数正常'],
+          ['排除线索补齐', '先看油压表排除了油泵故障，再听底部共振定位螺栓'],
+          ['归属署名保护', '草稿自动标注「经验贡献人：陈师傅」，等复核生效']
+        ]
+      },
+      {
+        title: '验证生效 · 成为带适用边界、可随时撤回的可信知识',
+        quote: '设备连续稳定运行 7 天验证有效，经班组长确认入库；下次新人或 AI 遇到同型号同工况异响时精准引用，同时给陈师傅记一次经验复用积分。',
+        fields: [
+          ['明确适用边界', '仅限海天 160T 机型、油压正常且底部低频闷响场景'],
+          ['有证据可追溯', '关联原维修单号与 7 天后持续正常运行的验证记录'],
+          ['可修订可撤回', '若后续换了新款机台或证明失效，随时标为过期撤回'],
+          ['正循环建立', '员工省了写材料的苦活，又拿到尊重和激励，愿意持续教']
+        ]
+      }
+    ];
+    let activeKb = 0;
+    function renderKb() {
+      $('kbSteps').querySelectorAll('.kb-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.step) === activeKb));
+      const cur = KB_STEPS[activeKb];
+      $('kbStage').innerHTML = `
+        <h3 style="margin:0 0 10px;font-family:var(--font-serif);font-size:18px;">${cur.title}</h3>
+        <div style="padding:12px 15px;background:var(--dark);color:var(--paper);border-radius:3px;font-size:14px;">${cur.quote}</div>
+        <div class="kb-meta">
+          ${cur.fields.map(([k, v]) => `<div class="kb-field"><strong>${k}</strong>${v}</div>`).join('')}
+        </div>
+      `;
+    }
+    $('kbSteps').addEventListener('click', (e) => {
+      const btn = e.target.closest('.kb-btn');
+      if (!btn) return;
+      activeKb = Number(btn.dataset.step);
+      renderKb();
+      track('kb_step', String(activeKb));
+    });
+
+    // ===== 判断 3：三种企业处境话术 =====
+    const STAGES = [
+      {
+        id: 0, name: '订单饱满 · 扩张抢单期',
+        core: '把省出来的人力直接导流到接更多单、服务大客户上，让员工收入水涨船高。',
+        how: '明确告诉团队：AI 帮大家接住重复查进度、抄单和写日报，省下的时间专门用来跟高毛利客户、保大单交期，提成比例不变，大家多劳多得。'
+      },
+      {
+        id: 1, name: '平稳经营 · 减负提质期',
+        core: '优先兑换成减少无效加班、降低错单罚款，再把骨干的经验变成技能津贴。',
+        how: '一线最烦的是下班后补录表格和月底对不上账被扣绩效。先承诺 3 个月试点期绝不拔高基础考核，让大家实打实感受到少加班、少返工。'
+      },
+      {
+        id: 2, name: '利润承压 · 必须控人力成本期',
+        core: '最忌讳一边准备缩编，一边嘴上骗员工说只为帮大家减负。',
+        how: '如果公司经营确实困难需要优化岗位，管理层必须把培训、内部转岗、自然减员不补位或合规补偿坦诚摆上桌面。透明预期虽然痛，但能避免全员猜忌和暗中破坏流程。'
+      }
+    ];
+    let activeStage = 0;
+    function renderStages() {
+      $('stageTabs').innerHTML = STAGES.map(s => `
+        <button class="stage-tab ${s.id === activeStage ? 'active' : ''}" data-idx="${s.id}" type="button">${s.name}</button>
+      `).join('');
+      const cur = STAGES[activeStage];
+      $('stageDetail').innerHTML = `
+        <h3 style="margin:0 0 8px;font-family:var(--font-serif);font-size:18px;">${cur.name} · 管理原则</h3>
+        <p style="margin:0 0 10px;font-size:14px;font-weight:700;color:var(--red-deep);">${cur.core}</p>
+        <p style="margin:0;font-size:14px;color:var(--body-ink);line-height:1.78;">${cur.how}</p>
+      `;
+    }
+    $('stageTabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('.stage-tab');
+      if (!btn) return;
+      activeStage = Number(btn.dataset.idx);
+      renderStages();
+    });
+
+    // ===== 实操产出 =====
+    function renderSpeech() {
+      const text = [
+        '【公司 AI 试点推进启动会 · 老板 5 分钟讲话提纲】',
+        '----------------------------------------',
+        '1. 开场定调：这次引工具，先帮大家少干重复抄表和写材料的苦活，绝不给车间和销售再添一套繁琐填报任务。',
+        `2. 首周先落地减负：${$('selGift').value}`,
+        `3. 首批试点人员：${$('inpPilotTeam').value.trim() || '待指定试点骨干'}`,
+        `4. 明确激励机制：${$('selReward').value}`,
+        `5. 老板定心承诺：${$('inpPromise').value.trim() || '待填写承诺'}`,
+        '----------------------------------------',
+        '推进原则：工具好不好用由一线说了算，觉得麻烦立刻改，跑顺一条线再推下一条。',
+        '方法参考：文钊先生 · 公众号「超越产品思维」'
+      ].join('\n');
+      $('speechPreview').textContent = text;
+      return text;
+    }
+    ['selGift', 'selReward', 'inpPilotTeam', 'inpPromise'].forEach(id => {
+      $(id).addEventListener('input', renderSpeech);
+      $(id).addEventListener('change', renderSpeech);
+    });
+
+    function showToast(msg) {
+      const t = $('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+    $('btnCopySpeech').addEventListener('click', () => {
+      const text = renderSpeech();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('已复制启动会讲话提纲'));
+      }
+      track('copy_speech');
+    });
+
+    $('btnFullscreen').addEventListener('click', () => {
+      document.body.classList.add('fullscreen-mode');
+      showToast('已进入全屏，点右下角或按 ESC 退出');
+    });
+    $('btnExitFullscreen').addEventListener('click', () => document.body.classList.remove('fullscreen-mode'));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') document.body.classList.remove('fullscreen-mode');
+    });
+
+    renderStrategies();
+    renderKb();
+    renderStages();
+    renderSpeech();
+    track('pageview');
+  })();
+</script>

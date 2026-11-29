@@ -10,6 +10,14 @@ const [work, studio] = await Promise.all([
   getCollection('studio', ({ data, body }) => !data.draft && Boolean(body?.trim())),
 ]);
 const index = [
+  { t: '企业 AI 业务流落地实战', k: '实战', u: '/ai-course/' },
+  { t: '企业 AI 落地切入点自测器', k: '实战工具', u: '/ai-diagnosis/' },
+  { t: '第 1 课：买了豆包和 WorkBuddy，公司利润为什么一分没涨？', k: '实战试学', u: '/ai-course/lesson-01/' },
+  { t: '第 2 课：为什么 90% 的厂一上来做 Agent 就翻车？', k: '实战试学', u: '/ai-course/lesson-02/' },
+  { t: '第 3 课：先打送货单再异步记账，保住一线节奏才最稳', k: '实战试学', u: '/ai-course/lesson-03/' },
+  { t: '第 4 课：装好六道安全闸，先拿历史旧单据给 AI 做上岗考试', k: '实战试学', u: '/ai-course/lesson-04/' },
+  { t: '第 5 课：效率提了 8 倍，怎么防止老员工抵触藏经验？', k: '实战试学', u: '/ai-course/lesson-05/' },
+  { t: '第 6 课：自己干怎么排期？找外部服务商怎么防坑验收？', k: '实战试学', u: '/ai-course/lesson-06/' },
   ...work.map((e) => ({ t: e.data.title.split('：')[0], k: '项目', u: `/work/${e.id}/` })),
   ...studio.map((e) => ({ t: e.data.title, k: '开源', u: `/studio/${e.id}/` })),
   ...writing.map((e) => ({ t: e.title, k: writingTopics[e.topic].short, u: e.localSlug ? `/writing/${e.localSlug}/` : e.sourceUrl!, x: !e.localSlug })),
@@ -19,9 +27,13 @@ const index = [
   <Container class="header-inner">
     <a class="wordmark" href="/"><img class="brand-logo" src="/images/logo-mark.png" width="282" height="400" alt="" />{site.name}</a>
     <nav class="site-nav" aria-label="主导航">
-      {navigation.map(({ href, label, optional }) => (
-        <a href={href} data-optional={optional ? '' : undefined} aria-current={path === href ? 'page' : path.startsWith(href) ? 'location' : undefined}>{label}</a>
-      ))}
+      {navigation.map(({ href, label, optional }) => {
+        const isCurrent = path === href;
+        const isSection = path.startsWith(href) || (href === '/ai-course/' && path.startsWith('/ai-diagnosis/'));
+        return (
+          <a href={href} data-optional={optional ? '' : undefined} aria-current={isCurrent ? 'page' : isSection ? 'location' : undefined}>{label}</a>
+        );
+      })}
       <button class="search-trigger" type="button" data-palette-open aria-haspopup="dialog" aria-controls="palette">
         <span data-kbd>⌘K</span><span class="sr-only">搜索</span>
       </button>

@@ -1,0 +1,635 @@
+---
+import CoursePageShell from '../../../components/CoursePageShell.astro';
+---
+<CoursePageShell
+  title="第 1 课：算账选点 · 企业 AI 业务流落地实战"
+  description="买了豆包和 WorkBuddy，公司利润为什么一分没涨？通过瓶颈利润实验室、五层软件账本、真实案例决策沙盘与试点立项单，算清企业上 AI 的第一笔账。"
+  backLabel="实战目录"
+  backHref="/ai-course/"
+  peerLabel="下一课：理清家底"
+  peerHref="/ai-course/lesson-02/"
+>
+  <div class="lesson-embed">
+    <section class="lesson-hero">
+      <div class="lesson-meta">
+        <span class="lesson-badge">第 1 课 · 算账选点</span>
+        <span>预计动手体验 10 分钟</span>
+        <span>主理人：文钊先生</span>
+      </div>
+      <h1>买了豆包和 WorkBuddy，公司利润为什么一分没涨？</h1>
+      <p class="hero-lead">
+        很多企业老板亲自试了 AI，也给团队买了账号，月底翻开报表却发现利润原地踏步。这一课不讲大模型技术原理，只带你动手做三件事：找准决定利润的真瓶颈、分清五层软件该买还是该自己掌控、看清招人与找外包的真实账本。
+      </p>
+    </section>
+
+    <section class="chapter">
+      <div class="chapter-kicker">实验 01 · 动手验证</div>
+      <h2>单点效率提 8 倍，利润为什么不跟着翻 8 倍？</h2>
+      <p class="chapter-intro">
+        下面是一家典型实体企业的 5 步经营链条，真正的堵点卡在中间的「库存交期核对」。直接点击图中任意业务环节，或者拨动下方开关，观察顶部「月交付单量」与「月度净利润」的变化。
+      </p>
+
+      <div class="card">
+        <div class="lab-top">
+          <div class="profit-hud">
+            <div class="hud-item">
+              <span class="hud-label">当前月交付单量</span>
+              <span class="hud-num" id="hudOrders">100 单</span>
+            </div>
+            <div class="hud-item">
+              <span class="hud-label">预估月度净利润</span>
+              <span class="hud-num" id="hudProfit">¥18.0 万</span>
+            </div>
+            <div class="hud-item">
+              <span class="hud-label">已开启 AI 提速环节</span>
+              <span class="hud-num" id="hudBoosted">0 / 5</span>
+            </div>
+          </div>
+          <button class="course-sub-btn" id="btnResetLab1" type="button">重置实验</button>
+        </div>
+
+        <div class="interactive-guide" id="lab1Guide">
+          <span class="guide-left">
+            <span class="pulse-dot"></span>
+            <span id="lab1GuideText">交互提示：直接点击流程图里的任意方框节点，或切换下方开关，为该环节开启 8 倍 AI 提速</span>
+          </span>
+        </div>
+
+        <div class="svg-box">
+          <svg id="lab1Svg" viewBox="0 0 880 200" xmlns="http://www.w3.org/2000/svg">
+            <g opacity="0.35" stroke="#e2e0d8" stroke-width="1">
+              <line x1="0" y1="54" x2="880" y2="54" stroke-dasharray="3 4"/>
+              <line x1="0" y1="114" x2="880" y2="114" stroke-dasharray="3 4"/>
+            </g>
+            <g stroke="#b8b5ac" stroke-width="2">
+              <line x1="154" y1="114" x2="196" y2="114" />
+              <line x1="326" y1="114" x2="368" y2="114" />
+              <line x1="498" y1="114" x2="540" y2="114" />
+              <line x1="670" y1="114" x2="712" y2="114" />
+            </g>
+            <g id="lab1Particles"></g>
+            <g id="lab1Nodes"></g>
+            <text id="lab1Status" x="24" y="186" font-size="12" fill="#c8402b" font-family="PingFang SC, Microsoft YaHei, sans-serif">
+              ● 瓶颈位于第 3 环节「库存交期核对」，交付上限被锁死在 100 单/月
+            </text>
+          </svg>
+        </div>
+
+        <div class="boost-controls" id="boostControls"></div>
+
+        <div class="lab-verdict" id="lab1Verdict">
+          <strong>动手试一下：</strong>先点第 1 步「接单写方案」或第 5 步「对账写周报」开启提速，看看利润变不变；再点第 3 步「库存交期核对」看看差别。
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter">
+      <div class="chapter-kicker">判断 02 · 看清资产边界</div>
+      <h2>通用 AI 越来越强，哪些该直接买、哪些必须握在自己手里？</h2>
+      <p class="chapter-intro">
+        很多老板花冤枉钱，是因为把钱砸在了大厂很快免费送的通用功能上，却没管住公司最值钱的交易规则与正式账务。点击左侧五层结构，右侧实时展开每一层的投入原则。
+      </p>
+
+      <div class="card">
+        <div class="stack-layout">
+          <div class="layer-list" id="layerList"></div>
+          <div class="layer-detail" id="layerDetail"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter">
+      <div class="chapter-kicker">决策 03 · 真实案例推演</div>
+      <h2>300 人制造企业要落 AI，你拍板先招人还是先找外援？</h2>
+      <p class="chapter-intro">
+        这是真实发生过的一线案例。没有标准理论答案，请站在老板的位置点击做出你的决定，系统立刻推演 90 天后的经营结果。
+      </p>
+
+      <div class="card">
+        <div class="case-box">
+          <span class="case-label">真实背景</span>
+          <p class="case-quote">
+            一家 300 人的护肤品制造企业，平时产销和办公流程都比较传统。HR 来找你汇报：现在同行都在讲 AI，我们打算在行政部门的 IT 下面招 1 名全职 AI 产品经理，年薪 35 万，向人力总监汇报，负责摸索全公司怎么落地 AI。作为老板，你今天怎么拍板？
+          </p>
+        </div>
+
+        <div class="choice-grid" id="choiceGrid">
+          <button class="choice-btn" data-choice="A" type="button">
+            <span class="choice-head">决定 A：批准招聘，先花 35 万把懂 AI 的专才招进来帮公司理清方向</span>
+            <span class="choice-sub">先把人请进门，指望他懂大模型、还能自己找出业务场景并推动落地</span>
+          </button>
+          <button class="choice-btn" data-choice="B" type="button">
+            <span class="choice-head">决定 B：暂不招人，先给全员采购 AI 办公账号，月底考核各部门提效报告</span>
+            <span class="choice-sub">让各部门自己先用起来，谁用出效果再重点支持谁</span>
+          </button>
+          <button class="choice-btn" data-choice="C" type="button">
+            <span class="choice-head">决定 C：先暂停设岗，花 2 周约 2 家务实服务商或一线顾问盘清 1 个可验收小场景</span>
+            <span class="choice-sub">先借助外部经验看清数据和瓶颈，跑通第 1 个小闭环后再决定招人还是继续外包</span>
+          </button>
+        </div>
+
+        <div class="outcome-box" id="outcomeBox">
+          <h3 class="outcome-title" id="outcomeTitle"></h3>
+          <div class="outcome-grid" id="outcomeMetrics"></div>
+          <div class="review-note" id="outcomeReview"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter">
+      <div class="chapter-kicker">实操产出 · 带回公司直接用</div>
+      <h2>生成自家第 1 个 AI 落地试点立项单</h2>
+      <p class="chapter-intro">
+        学完不要停在点头赞同。花 30 秒选定你公司本月唯一要动的 1 个小切入点，直接生成一页试点立项单发到管理层群里。
+      </p>
+
+      <div class="card">
+        <div class="form-grid">
+          <div class="field">
+            <label for="selScene">本月只攻 1 个具体切入点</label>
+            <select id="selScene">
+              <option value="先建 4 张成品底表，跑通手机随时查库存">先建 4 张成品底表，跑通手机随时查库存</option>
+              <option value="微信与官网常规查单秒回，延期与异常强制转人工">微信与官网常规查单秒回，延期与异常强制转人工</option>
+              <option value="现场照常先打送货单，AI 每小时后台异步入台账">现场照常先打送货单，AI 每小时后台异步入台账</option>
+              <option value="车间报工压成只填料号与数量，自动汇总日报">车间报工压成只填料号与数量，自动汇总日报</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="selBudget">前 30 天试错预算上限</label>
+            <select id="selBudget">
+              <option value="5,000 元以内，优先复用现有表格与成熟工具">5,000 元以内，优先复用现有表格与成熟工具</option>
+              <option value="10,000 元以内，含外部顾问轻量诊断">10,000 元以内，含外部顾问轻量诊断</option>
+              <option value="20,000 元以内，接入现有 CRM 或 ERP 只读查询">20,000 元以内，接入现有 CRM 或 ERP 只读查询</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="inpOwner">谁负责核对业务系统真实结果</label>
+            <input type="text" id="inpOwner" value="生产主管或财务对账负责人" />
+          </div>
+          <div class="field">
+            <label for="inpMetric">30 天后唯一验收硬指标</label>
+            <input type="text" id="inpMetric" value="抽查 20 笔真实单据账实完全一致，查询耗时从 30 分钟压到 1 分钟" />
+          </div>
+        </div>
+
+        <pre class="charter-preview" id="charterPreview"></pre>
+        <button class="btn-primary" id="btnCopyCharter" type="button">一键复制立项单发微信群</button>
+      </div>
+
+      <div class="next-card">
+        <div>
+          <div class="next-kicker">下一课预告 · 理清家底</div>
+          <h3 class="next-title">第 2 课：为什么 90% 的厂一上来做 Agent 就翻车？</h3>
+          <p class="next-desc">
+            下一课带你拆解真实工厂的数据清洗现场：如何用 75/25 分工把散落在 Excel、PDF 和人脑里的料号整理成 4 张权威底表。扫码关注公众号<strong>「超越产品思维」</strong>，回复<strong>「AI落地」</strong>获取全部 6 课更新与底表模板。
+          </p>
+          <a class="btn-accent" href="/ai-course/lesson-02/">进入第 2 课：理清家底 →</a>
+        </div>
+        <div class="qr-box">
+          <img class="qr-img" src="/images/wechat-qr.jpg" alt="超越产品思维公众号二维码" />
+          <div class="qr-hint">
+            扫码关注 <strong>超越产品思维</strong><br/>回复 <strong>AI落地</strong> 获取完整课程
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="lesson-toast" id="toast">已复制</div>
+</CoursePageShell>
+
+<style is:global>
+  .lesson-embed {
+    --red-tint: rgba(200, 64, 43, 0.09);
+    --green: #1f6b52;
+    --green-tint: rgba(31, 107, 82, 0.10);
+    --radius: 4px;
+    line-height: 1.72;
+  }
+  .lesson-embed .lesson-hero { padding: 32px 0 30px; border-bottom: 1px solid var(--line); }
+  .lesson-embed .lesson-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-bottom: 14px; font-size: 12.5px; color: var(--mute); }
+  .lesson-embed .lesson-badge { background: var(--red); color: #fff; padding: 3px 9px; border-radius: 2px; font-weight: 700; font-size: 12px; }
+  .lesson-embed h1 { margin: 0 0 14px; font-family: var(--font-serif); font-weight: 900; font-size: clamp(1.85rem, 3.6vw, 2.65rem); line-height: 1.24; letter-spacing: -0.01em; }
+  .lesson-embed .hero-lead { margin: 0; max-width: 760px; font-size: 15.5px; color: var(--body-ink); line-height: 1.8; }
+
+  .lesson-embed .chapter { padding: 40px 0; border-bottom: 1px solid var(--line); }
+  .lesson-embed .chapter:last-of-type { border-bottom: none; padding-bottom: 0; }
+  .lesson-embed .chapter-kicker { font-family: var(--font-label); font-size: 12px; font-weight: 700; color: var(--red); margin-bottom: 6px; letter-spacing: 0.04em; }
+  .lesson-embed h2 { margin: 0 0 12px; font-family: var(--font-serif); font-size: clamp(1.4rem, 2.4vw, 1.85rem); font-weight: 800; line-height: 1.32; }
+  .lesson-embed .chapter-intro { margin: 0 0 22px; font-size: 14.5px; color: var(--body-ink); max-width: 780px; }
+  .lesson-embed .card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+
+  .lesson-embed .lab-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; margin-bottom: 14px; }
+  .lesson-embed .profit-hud { display: flex; gap: 14px; flex-wrap: wrap; }
+  .lesson-embed .hud-item { background: var(--bg); border: 1px solid var(--line); padding: 8px 14px; border-radius: var(--radius); min-width: 150px; }
+  .lesson-embed .hud-label { font-size: 11.5px; color: var(--mute); display: block; }
+  .lesson-embed .hud-num { font-family: var(--font-label); font-size: 20px; font-weight: 800; color: var(--ink); }
+  .lesson-embed .hud-num.up { color: var(--green); }
+
+  .lesson-embed .interactive-guide { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 9px 14px; background: rgba(200, 64, 43, 0.06); border: 1px solid rgba(200, 64, 43, 0.22); border-radius: var(--radius); margin-bottom: 12px; font-size: 13px; color: var(--ink); }
+  .lesson-embed .guide-left { display: inline-flex; align-items: center; gap: 9px; font-weight: 600; }
+  .lesson-embed .pulse-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--red); position: relative; display: inline-block; flex-shrink: 0; }
+  .lesson-embed .pulse-dot::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid var(--red); animation: lessonPulseRing 1.6s ease-out infinite; }
+  @keyframes lessonPulseRing { 0% { transform: scale(0.75); opacity: 0.85; } 100% { transform: scale(1.9); opacity: 0; } }
+
+  .lesson-embed .svg-box { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 10px 8px; margin-bottom: 16px; }
+  .lesson-embed .svg-box svg { width: 100%; height: auto; display: block; }
+  .lesson-embed .svg-node-group { cursor: pointer; }
+  .lesson-embed .svg-node-group rect.node-card { transition: filter 0.15s ease, stroke-width 0.15s ease; }
+  .lesson-embed .svg-node-group:hover rect.node-card { filter: drop-shadow(0 4px 10px rgba(22, 20, 15, 0.14)); stroke-width: 2.5; }
+  @keyframes lessonNodeNudge { 0%, 100% { opacity: 0.95; } 50% { opacity: 0.32; } }
+  .lesson-embed .nudge-ring { animation: lessonNodeNudge 1.5s ease-in-out infinite; pointer-events: none; }
+
+  .lesson-embed .boost-controls { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 14px; }
+  .lesson-embed .boost-btn { padding: 11px 10px; background: #fff; border: 1.5px solid var(--line); border-radius: var(--radius); cursor: pointer; font-family: var(--font-body); text-align: left; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 2px 5px rgba(22, 20, 15, 0.04); transition: all 0.15s ease; }
+  .lesson-embed .boost-btn:hover { border-color: var(--ink); transform: translateY(-1px); box-shadow: 0 4px 10px rgba(22, 20, 15, 0.09); }
+  .lesson-embed .boost-btn.active { background: var(--dark); border-color: var(--dark); color: var(--paper); }
+  .lesson-embed .boost-btn.active-win { background: var(--green); border-color: var(--green); color: #fff; }
+  .lesson-embed .boost-name { display: block; font-size: 13px; font-weight: 700; line-height: 1.3; }
+  .lesson-embed .boost-switch-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .lesson-embed .boost-state { font-size: 11.5px; color: var(--mute); }
+  .lesson-embed .boost-btn.active .boost-state, .lesson-embed .boost-btn.active-win .boost-state { color: rgba(255, 255, 255, 0.88); }
+  .lesson-embed .toggle-pill { width: 30px; height: 16px; border-radius: 999px; background: var(--soft); border: 1px solid var(--line); position: relative; flex-shrink: 0; transition: background 0.18s ease; }
+  .lesson-embed .toggle-pill::after { content: ""; width: 12px; height: 12px; border-radius: 50%; background: #fff; position: absolute; top: 1px; left: 1px; box-shadow: 0 1px 2px rgba(0,0,0,0.25); transition: transform 0.18s ease; }
+  .lesson-embed .boost-btn.active .toggle-pill { background: var(--red); border-color: var(--red); }
+  .lesson-embed .boost-btn.active-win .toggle-pill { background: #fff; border-color: #fff; }
+  .lesson-embed .boost-btn.active .toggle-pill::after { transform: translateX(14px); }
+  .lesson-embed .boost-btn.active-win .toggle-pill::after { background: var(--green); transform: translateX(14px); }
+
+  .lesson-embed .lab-verdict { padding: 13px 16px; background: var(--bg); border-left: 3px solid var(--red); border-radius: 2px; font-size: 13.5px; color: var(--body-ink); }
+  .lesson-embed .lab-verdict.win { border-left-color: var(--green); background: var(--green-tint); color: var(--ink); }
+
+  .lesson-embed .stack-layout { display: grid; grid-template-columns: 1fr 1.15fr; gap: 20px; align-items: start; }
+  .lesson-embed .layer-list { display: grid; gap: 8px; }
+  .lesson-embed .layer-item { display: flex; justify-content: space-between; align-items: center; padding: 13px 15px; background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); cursor: pointer; text-align: left; font-family: var(--font-body); transition: all 0.15s ease; }
+  .lesson-embed .layer-item:hover { border-color: var(--ink); background: #fff; }
+  .lesson-embed .layer-item.active { background: var(--dark); border-color: var(--dark); color: var(--paper); }
+  .lesson-embed .layer-tag { font-size: 11.5px; padding: 2px 8px; border-radius: 2px; font-weight: 600; }
+  .lesson-embed .tag-buy { background: var(--soft); color: var(--mute); }
+  .lesson-embed .tag-own { background: var(--red-tint); color: var(--red-deep); }
+  .lesson-embed .layer-item.active .tag-buy { background: rgba(255,255,255,0.14); color: var(--paper); }
+  .lesson-embed .layer-item.active .tag-own { background: var(--red); color: #fff; }
+  .lesson-embed .layer-detail { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; min-height: 270px; }
+  .lesson-embed .detail-kicker { font-size: 12px; font-weight: 700; color: var(--red); margin-bottom: 6px; }
+  .lesson-embed .detail-title { margin: 0 0 10px; font-family: var(--font-serif); font-size: 20px; font-weight: 800; }
+  .lesson-embed .detail-rule { padding: 11px 14px; background: var(--bg); border-left: 3px solid var(--ink); font-size: 13.5px; font-weight: 600; margin: 14px 0; }
+
+  .lesson-embed .case-box { padding: 18px 20px; background: var(--dark); color: var(--paper); border-radius: var(--radius); margin-bottom: 18px; }
+  .lesson-embed .case-label { font-size: 12px; color: #e69d8f; font-weight: 600; margin-bottom: 6px; display: block; }
+  .lesson-embed .case-quote { margin: 0; font-size: 15px; line-height: 1.78; }
+  .lesson-embed .choice-grid { display: grid; gap: 10px; margin-bottom: 18px; }
+  .lesson-embed .choice-btn { text-align: left; padding: 15px 18px; background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); cursor: pointer; font-family: var(--font-body); transition: all 0.16s ease; }
+  .lesson-embed .choice-btn:hover { border-color: var(--ink); background: #fff; }
+  .lesson-embed .choice-btn.selected { border-color: var(--ink); background: #fff; box-shadow: inset 4px 0 0 var(--red); }
+  .lesson-embed .choice-btn.selected-good { box-shadow: inset 4px 0 0 var(--green); }
+  .lesson-embed .choice-head { font-size: 14.5px; font-weight: 700; color: var(--ink); display: block; margin-bottom: 4px; }
+  .lesson-embed .choice-sub { font-size: 13px; color: var(--mute); display: block; }
+  .lesson-embed .outcome-box { display: none; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+  .lesson-embed .outcome-box.show { display: block; }
+  .lesson-embed .outcome-title { margin: 0; font-family: var(--font-serif); font-size: 19px; }
+  .lesson-embed .outcome-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0; }
+  .lesson-embed .outcome-metric { background: var(--bg); padding: 12px; border-radius: 3px; }
+  .lesson-embed .outcome-metric span { display: block; font-size: 12px; color: var(--mute); }
+  .lesson-embed .outcome-metric strong { display: block; margin-top: 4px; font-size: 14.5px; color: var(--ink); }
+  .lesson-embed .review-note { padding: 14px 16px; background: var(--bg); border-left: 3px solid var(--green); font-size: 13.5px; color: var(--body-ink); line-height: 1.72; }
+
+  .lesson-embed .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 16px; }
+  .lesson-embed .field label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; color: var(--ink); }
+  .lesson-embed .field select, .lesson-embed .field input { width: 100%; padding: 10px 14px; border: 1px solid var(--line); border-radius: var(--radius); background-color: #fff; font-size: 13.5px; font-family: var(--font-body); color: var(--ink); transition: border-color 0.15s ease; }
+  .lesson-embed .field select:focus, .lesson-embed .field input:focus { outline: none; border-color: var(--ink); }
+  .lesson-embed .field select { appearance: none; -webkit-appearance: none; -moz-appearance: none; padding-right: 40px; cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%233a372f' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; background-size: 14px 14px; }
+  .lesson-embed .charter-preview { background: #fff; border: 1px solid var(--line); padding: 16px; font-family: var(--font-label); font-size: 12.5px; line-height: 1.75; white-space: pre-wrap; margin-bottom: 14px; border-radius: 3px; }
+  .lesson-embed .btn-primary { appearance: none; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); padding: 10px 18px; font-size: 13.5px; font-weight: 600; border-radius: var(--radius); cursor: pointer; font-family: var(--font-body); transition: all 0.16s ease; }
+  .lesson-embed .btn-primary:hover { background: var(--red); border-color: var(--red); }
+
+  .lesson-embed .next-card { margin-top: 28px; background: var(--dark); color: var(--paper); border-radius: var(--radius); padding: 28px; display: grid; grid-template-columns: 1.55fr 0.85fr; gap: 24px; align-items: center; }
+  .lesson-embed .next-kicker { font-size: 12px; color: #e69d8f; font-weight: 600; margin-bottom: 8px; }
+  .lesson-embed .next-title { margin: 0 0 10px; font-family: var(--font-serif); font-size: 21px; font-weight: 800; line-height: 1.38; color: #f7f6f2; }
+  .lesson-embed .next-desc { margin: 0 0 16px; font-size: 13.5px; color: rgba(247, 246, 242, 0.84); }
+  .lesson-embed .btn-accent { appearance: none; border: 1px solid var(--red); background: var(--red); color: #fff; padding: 10px 16px; font-size: 13.5px; font-weight: 600; border-radius: var(--radius); cursor: pointer; font-family: var(--font-body); text-decoration: none; display: inline-block; }
+  .lesson-embed .btn-accent:hover { background: var(--red-deep); color: #fff; }
+  .lesson-embed .qr-box { background: rgba(247, 246, 242, 0.06); border: 1px solid rgba(247, 246, 242, 0.16); border-radius: var(--radius); padding: 16px; text-align: center; }
+  .lesson-embed .qr-img { width: 132px; height: 132px; object-fit: cover; border-radius: 3px; background: #fff; padding: 4px; display: block; margin: 0 auto 10px; }
+  .lesson-embed .qr-hint { font-size: 12.5px; color: rgba(247, 246, 242, 0.82); line-height: 1.55; }
+
+  .lesson-toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px); background: var(--dark); color: var(--paper); padding: 10px 18px; border-radius: 4px; font-size: 13px; opacity: 0; pointer-events: none; transition: all 0.22s ease; z-index: 80; }
+  .lesson-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 840px) {
+    .lesson-embed .boost-controls { grid-template-columns: repeat(2, 1fr); }
+    .lesson-embed .stack-layout, .lesson-embed .outcome-grid, .lesson-embed .form-grid, .lesson-embed .next-card { grid-template-columns: 1fr; }
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    const $ = (id) => document.getElementById(id);
+    const SESSION_ID = 'l1_' + Math.random().toString(36).slice(2, 10);
+
+    function track(eventName, extra) {
+      if (!/^https?:$/.test(window.location.protocol)) return;
+      const payload = JSON.stringify({
+        source: 'lesson-01',
+        event: eventName,
+        sid: SESSION_ID,
+        mobile: window.innerWidth <= 768,
+        extra: extra || ''
+      });
+      try {
+        if (navigator.sendBeacon) {
+          navigator.sendBeacon('/api/diagnosis-track', new Blob([payload], { type: 'application/json' }));
+        }
+      } catch (_) {}
+    }
+
+    const LAB1_NODES = [
+      { idx: 0, name: '接单写方案', capBase: 160, isBottleneck: false },
+      { idx: 1, name: '报价与跟单', capBase: 140, isBottleneck: false },
+      { idx: 2, name: '库存交期核对', capBase: 100, isBottleneck: true },
+      { idx: 3, name: '车间与出货', capBase: 135, isBottleneck: false },
+      { idx: 4, name: '对账写周报', capBase: 180, isBottleneck: false }
+    ];
+    const boosted = [false, false, false, false, false];
+    let hasInteractedLab1 = false;
+
+    function toggleLab1Node(idx) {
+      hasInteractedLab1 = true;
+      boosted[idx] = !boosted[idx];
+      renderLab1();
+      track('lab1_toggle', String(idx));
+    }
+
+    function renderLab1() {
+      const xs = [24, 196, 368, 540, 712];
+      const bottleneckSolved = boosted[2];
+      const caps = LAB1_NODES.map((n, i) => boosted[i] ? (n.isBottleneck ? 145 : n.capBase * 3) : n.capBase);
+      const throughput = Math.min(...caps);
+      const profitWan = (throughput * 0.18).toFixed(1);
+      const boostCount = boosted.filter(Boolean).length;
+
+      $('hudOrders').textContent = `${throughput} 单`;
+      $('hudProfit').textContent = `¥${profitWan} 万`;
+      $('hudOrders').className = 'hud-num' + (throughput > 100 ? ' up' : '');
+      $('hudProfit').className = 'hud-num' + (throughput > 100 ? ' up' : '');
+      $('hudBoosted').textContent = `${boostCount} / 5`;
+
+      const guide = $('lab1Guide');
+      if (hasInteractedLab1) {
+        guide.style.background = 'var(--bg)';
+        guide.style.borderColor = 'var(--line)';
+        $('lab1GuideText').textContent = '继续点击图中任意节点或下方开关，自由组合对比非瓶颈与真瓶颈的利润差异';
+      } else {
+        guide.style.background = 'rgba(200, 64, 43, 0.06)';
+        guide.style.borderColor = 'rgba(200, 64, 43, 0.22)';
+        $('lab1GuideText').textContent = '交互提示：直接点击流程图里的任意方框节点，或切换下方开关，为该环节开启 8 倍 AI 提速';
+      }
+
+      let nodesHtml = '';
+      LAB1_NODES.forEach((n, i) => {
+        const x = xs[i];
+        const isRed = n.isBottleneck && !boosted[i];
+        const isGreen = boosted[i] && n.isBottleneck;
+        const isBoostOther = boosted[i] && !n.isBottleneck;
+
+        const stroke = isRed ? '#c8402b' : (isGreen ? '#1f6b52' : (isBoostOther ? '#16140f' : '#c4c1b7'));
+        const fill = isRed ? '#fff5f3' : (isGreen ? '#f2faf7' : '#f7f6f2');
+        const textCol = isRed ? '#a93422' : (isGreen ? '#1f6b52' : '#16140f');
+        const actionCol = isGreen ? '#1f6b52' : (isBoostOther ? '#16140f' : '#c8402b');
+        const actionTxt = boosted[i] ? '已提速 · 点击关闭' : '点击提速 8 倍';
+
+        let tag = '';
+        if (isRed) {
+          tag = `<rect x="${x + 20}" y="52" width="90" height="20" rx="2" fill="#c8402b"/><text x="${x + 65}" y="66" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">真正堵点</text>`;
+        } else if (isGreen) {
+          tag = `<rect x="${x + 20}" y="52" width="90" height="20" rx="2" fill="#1f6b52"/><text x="${x + 65}" y="66" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">瓶颈已疏通</text>`;
+        } else if (isBoostOther) {
+          tag = `<rect x="${x + 20}" y="52" width="90" height="20" rx="2" fill="#16140f"/><text x="${x + 65}" y="66" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">已提速 8 倍</text>`;
+        } else if (!hasInteractedLab1 && i === 0) {
+          tag = `<rect x="${x + 18}" y="52" width="94" height="20" rx="2" fill="#16140f"/><text x="${x + 65}" y="66" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">先点这里试试 ↓</text>`;
+        }
+
+        const nudge = (!hasInteractedLab1 && (i === 0 || i === 2))
+          ? `<rect class="nudge-ring" x="${x - 4}" y="74" width="138" height="74" rx="6" fill="none" stroke="${i === 2 ? '#c8402b' : '#16140f'}" stroke-width="1.8" stroke-dasharray="4 3" />`
+          : '';
+
+        nodesHtml += `
+          <g class="svg-node-group" data-node-idx="${i}" role="button" tabindex="0">
+            ${nudge}
+            ${tag}
+            <rect class="node-card" x="${x}" y="78" width="130" height="66" rx="4" fill="${fill}" stroke="${stroke}" stroke-width="${isRed || isGreen ? 2.2 : 1.4}"/>
+            <text x="${x + 65}" y="100" text-anchor="middle" fill="${textCol}" font-size="13.5" font-weight="700">${n.name}</text>
+            <text x="${x + 65}" y="117" text-anchor="middle" fill="#6b6860" font-size="11">处理上限 ${caps[i]} 单</text>
+            <text x="${x + 65}" y="135" text-anchor="middle" fill="${actionCol}" font-size="10.5" font-weight="600">${actionTxt}</text>
+          </g>
+        `;
+      });
+      $('lab1Nodes').innerHTML = nodesHtml;
+
+      $('boostControls').innerHTML = LAB1_NODES.map((n, i) => {
+        const cls = boosted[i] ? (n.isBottleneck ? 'boost-btn active-win' : 'boost-btn active') : 'boost-btn';
+        return `
+          <button class="${cls}" data-idx="${i}" type="button">
+            <span class="boost-name">${n.name}</span>
+            <span class="boost-switch-row">
+              <span class="boost-state">${boosted[i] ? '已提速' : '提速 8 倍'}</span>
+              <span class="toggle-pill"></span>
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      const verdict = $('lab1Verdict');
+      const status = $('lab1Status');
+      if (!bottleneckSolved && boostCount === 0) {
+        verdict.className = 'lab-verdict';
+        verdict.innerHTML = '<strong>动手试一下：</strong>先点第 1 步「接单写方案」或第 5 步「对账写周报」开启提速，看看利润变不变；再点第 3 步「库存交期核对」看看差别。';
+        status.textContent = '● 瓶颈位于第 3 环节「库存交期核对」，交付上限被锁死在 100 单/月';
+        status.setAttribute('fill', '#c8402b');
+      } else if (!bottleneckSolved && boostCount > 0) {
+        verdict.className = 'lab-verdict';
+        verdict.innerHTML = `<strong>你看，钱一分没多赚：</strong>你已经给 ${boostCount} 个非瓶颈环节开了 AI 提速，前面文案和报价做得飞快，单子涌到第 3 步依然堵死。这就是买了豆包和 WorkBuddy 却不见利润增长的真相。`;
+        status.textContent = '● 局部提速 8 倍，但单据全部卡死在第 3 环节，月利润仍停在 ¥18.0 万';
+        status.setAttribute('fill', '#c8402b');
+      } else {
+        verdict.className = 'lab-verdict win';
+        verdict.innerHTML = `<strong>真利润出来了：</strong>一旦疏通中间真正的瓶颈「库存交期核对」，整条链路的交付能力立刻跳到 ${throughput} 单/月，月度净利润从 ¥18.0 万升到 ¥${profitWan} 万。老板上 AI，先找堵点，再谈工具。`;
+        status.textContent = `● 瓶颈已疏通：全线顺畅运转，月交付跃升至 ${throughput} 单，净利润同步增长`;
+        status.setAttribute('fill', '#1f6b52');
+      }
+    }
+
+    $('lab1Nodes').addEventListener('click', (e) => {
+      const g = e.target.closest('.svg-node-group');
+      if (!g) return;
+      toggleLab1Node(Number(g.dataset.nodeIdx));
+    });
+    $('boostControls').addEventListener('click', (e) => {
+      const btn = e.target.closest('.boost-btn');
+      if (!btn) return;
+      toggleLab1Node(Number(btn.dataset.idx));
+    });
+    $('btnResetLab1').addEventListener('click', () => {
+      for (let i = 0; i < 5; i++) boosted[i] = false;
+      hasInteractedLab1 = false;
+      renderLab1();
+    });
+
+    const lab1Particles = Array.from({ length: 12 }, (_, i) => ({ x: 40 + i * 68 }));
+    function animateLab1() {
+      const layer = $('lab1Particles');
+      const bottleneckSolved = boosted[2];
+      const fastBefore = boosted[0] || boosted[1];
+      let html = '';
+      lab1Particles.forEach((p) => {
+        const inJam = !bottleneckSolved && p.x >= 332 && p.x <= 376;
+        if (inJam) p.x += 0.25;
+        else if (bottleneckSolved) p.x += 2.4;
+        else if (fastBefore && p.x < 332) p.x += 3.1;
+        else p.x += 1.35;
+
+        if (p.x > 845) p.x = 34;
+        const color = bottleneckSolved ? '#1f6b52' : (inJam ? '#c8402b' : '#6b6860');
+        const r = inJam ? 5 : 3.8;
+        const cy = 114 + (inJam ? Math.sin(Date.now() / 130 + p.x) * 7 : 0);
+        html += `<circle cx="${p.x.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r}" fill="${color}" opacity="0.88" />`;
+      });
+      layer.innerHTML = html;
+      requestAnimationFrame(animateLab1);
+    }
+
+    const LAYERS = [
+      { id: 0, name: '01 · 通用智能层', badge: '直接用大厂', own: false, desc: '包含大模型推理、写文案、做会议摘要、翻译与通用问答。', rule: '老板决策原则：绝对不要花钱自己训练模型或重复造聊天工具。', detail: '豆包、千问、DeepSeek 这些大厂模型迭代极快，价格一路走低。中小企业花几个月自己搭出来的文档摘要或通用问答，半年后往往会被免费通用工具直接覆盖。' },
+      { id: 1, name: '02 · Agent 执行层', badge: '采购成熟工具', own: false, desc: '包含工作流编排、技能包、记忆机制、连接器与定时运行环境。', rule: '老板决策原则：用成熟产品与平台，别养纯研发团队从零写底座。', detail: 'WorkBuddy、飞书多维表格、钉钉和成熟 Agent 平台竞争激烈，中小公司直接按月订阅或组合现成工具，把精力留给梳理自家业务，性价比远高于自研平台。' },
+      { id: 2, name: '03 · 业务交互层', badge: '顺着现有习惯', own: false, desc: '员工每天点开的聊天群、手机报工入口、报表看板和通知渠道。', rule: '老板决策原则：让 AI 钻进员工现有的微信、企微和表格里干活。', detail: '以后员工打开复杂 ERP 菜单的次数会越来越少，更多时候在微信或对话框里发一句话就触发查询。别要求一线工人为了 AI 重新学习一套复杂界面。' },
+      { id: 3, name: '04 · 交易规则层', badge: '公司核心资产', own: true, desc: '订单变更校验、客户归属判断、一料多品拆分、异常交期转人工规则。', rule: '老板决策原则：这部分决定公司会不会出事故，必须由业务负责人拍板定清。', detail: '客户把订单从 100 件改成 150 件，库存够不够、采购要不要调、谁有权批，这些判断不能放给 AI 自由发挥。把自家规则沉淀清楚，换任何工具都能继续赚钱。' },
+      { id: 4, name: '05 · 账务与责任层', badge: '必须握在手里', own: true, desc: '权威产品主表、客户归属档案、库存台账、财务凭证与经营责任。', rule: '老板决策原则：数据主权和最终账本永远留在企业自己可控的系统或底表里。', detail: '不管请谁来做实施，底表、规则和账号掌控权不能锁死在服务商手里。出了错账赔钱的是企业自己，所以所有写入动作必须留痕、可追溯、可随时撤回。' }
+    ];
+
+    let activeLayer = 3;
+    function renderLayers() {
+      $('layerList').innerHTML = LAYERS.map((l) => `
+        <button class="layer-item ${l.id === activeLayer ? 'active' : ''}" data-id="${l.id}" type="button">
+          <span style="font-weight:700;font-size:14px;">${l.name}</span>
+          <span class="layer-tag ${l.own ? 'tag-own' : 'tag-buy'}">${l.badge}</span>
+        </button>
+      `).join('');
+
+      const cur = LAYERS[activeLayer];
+      $('layerDetail').innerHTML = `
+        <div class="detail-kicker">${cur.own ? '必须握在企业自己手里' : '优先采购或直接复用外部成熟能力'}</div>
+        <h3 class="detail-title">${cur.name}</h3>
+        <p style="margin:0;font-size:14px;color:var(--body-ink);"><strong>包含内容：</strong>${cur.desc}</p>
+        <div class="detail-rule">${cur.rule}</div>
+        <p style="margin:0;font-size:14px;color:var(--body-ink);line-height:1.78;">${cur.detail}</p>
+      `;
+    }
+    $('layerList').addEventListener('click', (e) => {
+      const btn = e.target.closest('.layer-item');
+      if (!btn) return;
+      activeLayer = Number(btn.dataset.id);
+      renderLayers();
+      track('layer_click', String(activeLayer));
+    });
+
+    const OUTCOMES = {
+      A: {
+        good: false,
+        title: '90 天后推演：双方陷入一场信息不足的昂贵押注',
+        metrics: [
+          { k: '90 天直接成本', v: '约 ¥10 万+ 薪资与招聘费' },
+          { k: '业务部门配合度', v: '观望推诿，不愿交数据' },
+          { k: '真实业务产出', v: '停留在 PPT 与零散演示' }
+        ],
+        review: '<strong>文钊先生 一线复盘：</strong>问题不在这位产品经理不够努力，在于组织位置和前提错了。岗位挂在行政 IT 下面、向人力总监汇报，没有业务拍板权，也不清楚公司预算和真正瓶颈在哪。招人进来后，他每天都在跨部门求人配合，三个月很难拿出经营结果，最后老板觉得花钱没效果，人才也觉得受委屈离职。'
+      },
+      B: {
+        good: false,
+        title: '90 天后推演：月底交上来一堆漂亮截图，利润一分没涨',
+        metrics: [
+          { k: '90 天工具投入', v: '约 ¥1 万 – 3 万账号费' },
+          { k: '员工真实使用', v: '写周报、润色邮件为主' },
+          { k: '真实业务产出', v: '未进入订单与库存主链' }
+        ],
+        review: '<strong>文钊先生 一线复盘：</strong>给全员发账号可以培养基础手感，却几乎不可能自动长出企业级业务流改造。一线部门各自忙着应付日常指标，没人负责跨部门对齐表格口径，也没有人解决权限与异常兜底问题，月底考核最后变成形式主义。'
+      },
+      C: {
+        good: true,
+        title: '90 天后推演：用极小成本摸清家底，跑通第 1 条可验收闭环',
+        metrics: [
+          { k: '前期摸底成本', v: '几乎为零或数千元诊断费' },
+          { k: '业务聚焦度', v: '锁定 1 个高频痛点试点' },
+          { k: '后续决策清晰度', v: '清楚该外包还是招实干人' }
+        ],
+        review: '<strong>文钊先生 一线复盘：</strong>这是我当时给那位 HR 的原话建议。先约几家靠谱的 AI 应用服务商或懂一线业务的顾问聊一轮，重点在于借外部经验把迷雾扫清：看看哪一环最耗钱、现有数据能不能撑住、能不能用几千块先跑通一个可验收的小场景。等方向清晰了，再决定是长期合作还是专门招人推进，少走半年弯路。'
+      }
+    };
+
+    $('choiceGrid').addEventListener('click', (e) => {
+      const btn = e.target.closest('.choice-btn');
+      if (!btn) return;
+      const c = btn.dataset.choice;
+      const res = OUTCOMES[c];
+      $('choiceGrid').querySelectorAll('.choice-btn').forEach(el => el.classList.remove('selected', 'selected-good'));
+      btn.classList.add('selected');
+      if (res.good) btn.classList.add('selected-good');
+      $('outcomeTitle').textContent = res.title;
+      $('outcomeMetrics').innerHTML = res.metrics.map(m => `<div class="outcome-metric"><span>${m.k}</span><strong>${m.v}</strong></div>`).join('');
+      $('outcomeReview').innerHTML = res.review;
+      $('outcomeBox').classList.add('show');
+      track('decision_pick', c);
+    });
+
+    function renderCharter() {
+      const text = [
+        '【公司第 1 个 AI 落地试点立项单】',
+        '----------------------------------------',
+        `1. 本月唯一切入点：${$('selScene').value}`,
+        `2. 前 30 天预算上限：${$('selBudget').value}`,
+        `3. 业务结果核对人：${$('inpOwner').value.trim() || '待指定业务负责人'}`,
+        `4. 30 天验收硬指标：${$('inpMetric').value.trim() || '待补充具体核对标准'}`,
+        '----------------------------------------',
+        '推进铁律：先对齐基础底表、先跑只查不改或异步记账，',
+        '拿 20 条历史真实单据核对底表完全一致后再扩大范围。',
+        '方法参考：文钊先生 · 公众号「超越产品思维」'
+      ].join('\n');
+      $('charterPreview').textContent = text;
+      return text;
+    }
+
+    ['selScene', 'selBudget', 'inpOwner', 'inpMetric'].forEach(id => {
+      $(id).addEventListener('input', renderCharter);
+      $(id).addEventListener('change', renderCharter);
+    });
+
+    function showToast(msg) {
+      const t = $('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    $('btnCopyCharter').addEventListener('click', () => {
+      const text = renderCharter();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('已复制立项单，可直接发微信群'));
+      }
+      track('copy_charter');
+    });
+
+    $('btnFullscreen').addEventListener('click', () => {
+      document.body.classList.add('fullscreen-mode');
+      showToast('已进入全屏，点右下角或按 ESC 退出');
+    });
+    $('btnExitFullscreen').addEventListener('click', () => document.body.classList.remove('fullscreen-mode'));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') document.body.classList.remove('fullscreen-mode');
+    });
+
+    renderLab1();
+    animateLab1();
+    renderLayers();
+    renderCharter();
+    track('pageview');
+  })();
+</script>

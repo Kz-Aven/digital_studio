@@ -1,0 +1,615 @@
+---
+import CoursePageShell from '../../../components/CoursePageShell.astro';
+---
+<CoursePageShell
+  title="第 2 课：理清家底 · 企业 AI 业务流落地实战"
+  description="为什么 90% 的厂一上来做 Agent 就翻车？通过口径错乱对比演示、75/25 清洗分流台、4 张最小底表结构和盘点任务单，先把数据底子理顺再接入 AI。"
+  backLabel="实战目录"
+  backHref="/ai-course/"
+  peerLabel="下一课：顺着现场改"
+  peerHref="/ai-course/lesson-03/"
+  locked
+>
+  <div class="lesson2-embed">
+    <section class="lesson-hero">
+      <div class="lesson-meta">
+        <span class="lesson-badge">第 2 课 · 理清家底</span>
+        <span>预计动手体验 12 分钟</span>
+        <span>主理人：文钊先生</span>
+      </div>
+      <h1>为什么 90% 的厂一上来做 Agent 就翻车？</h1>
+      <p class="hero-lead">
+        很多老板把公司所有 Excel、PDF 和旧系统表格一股脑扔进 AI，指望它立刻算出准确库存和交期，结果算出来的数字根本不敢用。这一课还原一线注塑加工厂的真实改造过程：先用 7 天对齐 4 张最小底表，再用 2 个下午把 AI 跑进业务流。
+      </p>
+    </section>
+
+    <!-- 实验一：口径错乱翻车对比 -->
+    <section class="chapter">
+      <div class="chapter-kicker">实验 01 · 口径对齐演示</div>
+      <h2>卡点不在大模型不够聪明，在三份表格说的是三种语言</h2>
+      <p class="chapter-intro">
+        同一个电源适配器外壳，客户采购单写客户料号，车间领班写俗称，旧系统里又是另一串编码。直接点击下方流程中的「关系底表开关」，看看接入底表前后 AI 查库存的巨大差别。
+      </p>
+
+      <div class="card">
+        <div class="interactive-guide" id="lab1Guide">
+          <span class="guide-left">
+            <span class="pulse-dot"></span>
+            <span id="lab1GuideText">交互提示：点击图中「关系底表」卡片或右上角切换按钮，对比接入底表前后 AI 查库存的结果</span>
+          </span>
+          <div class="mode-switch">
+            <button class="mode-btn active-before" id="btnRawMode" type="button">直接扔文件夹给 AI</button>
+            <button class="mode-btn" id="btnMasterMode" type="button">接入 4 张关系底表</button>
+          </div>
+        </div>
+
+        <div class="query-strip">
+          <span class="query-tag">客户微信追问</span>
+          <span class="query-text">「客户料号 A-02 这款黑色电源下盖，你们厂里现在还有多少成品库存？明天能不能发 300 个？」</span>
+        </div>
+
+        <div class="svg-box">
+          <svg id="alignSvg" viewBox="0 0 880 265" xmlns="http://www.w3.org/2000/svg">
+            <g opacity="0.32" stroke="#e2e0d8" stroke-width="1">
+              <line x1="0" y1="66" x2="880" y2="66" stroke-dasharray="3 4"/>
+              <line x1="0" y1="132" x2="880" y2="132" stroke-dasharray="3 4"/>
+              <line x1="0" y1="198" x2="880" y2="198" stroke-dasharray="3 4"/>
+            </g>
+
+            <!-- 左列：3 份原始数据 -->
+            <g>
+              <rect x="20" y="24" width="215" height="62" rx="4" fill="#f7f6f2" stroke="#c4c1b7" stroke-width="1.3"/>
+              <text x="34" y="47" fill="#6b6860" font-size="11" font-weight="600">来源 1 · 客户采购单 PDF</text>
+              <text x="34" y="70" fill="#16140f" font-size="13.5" font-weight="700">客户料号：A-02</text>
+
+              <rect x="20" y="102" width="215" height="62" rx="4" fill="#f7f6f2" stroke="#c4c1b7" stroke-width="1.3"/>
+              <text x="34" y="125" fill="#6b6860" font-size="11" font-weight="600">来源 2 · 车间手写日报</text>
+              <text x="34" y="148" fill="#16140f" font-size="13.5" font-weight="700">桌上型下盖黑色 · +260</text>
+
+              <rect x="20" y="180" width="215" height="62" rx="4" fill="#f7f6f2" stroke="#c4c1b7" stroke-width="1.3"/>
+              <text x="34" y="203" fill="#6b6860" font-size="11" font-weight="600">来源 3 · 旧系统库存表</text>
+              <text x="34" y="226" fill="#16140f" font-size="13.5" font-weight="700">编码 SJ-309-B · 存 120</text>
+            </g>
+
+            <!-- 动态连线层 -->
+            <g id="alignLines"></g>
+
+            <!-- 中间可点击的关系底表节点 -->
+            <g id="masterNodeGroup" class="svg-clickable" role="button" tabindex="0"></g>
+
+            <!-- 右侧 AI 输出卡片 -->
+            <g id="aiResultGroup"></g>
+          </svg>
+        </div>
+
+        <div class="verdict-box" id="alignVerdict"></div>
+      </div>
+    </section>
+
+    <!-- 实验二：75/25 清洗分流模拟台 -->
+    <section class="chapter">
+      <div class="chapter-kicker">实验 02 · 75 / 25 清洗分工</div>
+      <h2>数据清洗怎么省力？AI 干 75% 脏活，负责人只拍板 25% 疑点</h2>
+      <p class="chapter-intro">
+        刚开始让 AI 按规则洗数据时，它往往过于保守把绝大部分标成待核验，老板还得从头看到尾。下面有 6 条来自真实工厂的待洗产品记录，请你动手分流，体验如何把负责人的精力只花在最关键的 25% 疑点上。
+      </p>
+
+      <div class="card">
+        <div class="triage-hud">
+          <div class="hud-item">
+            <span class="hud-label">已完成分流条数</span>
+            <span class="hud-num" id="triageDone">0 / 6</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">负责人需逐条拍板占比</span>
+            <span class="hud-num" id="triageLoad">待判定</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">判断准确度</span>
+            <span class="hud-num" id="triageScore">0 / 6</span>
+          </div>
+          <div style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="course-sub-btn" id="btnShowStandard" type="button">一键看一线标准分工</button>
+            <button class="course-sub-btn" id="btnResetTriage" type="button">重新分流</button>
+          </div>
+        </div>
+
+        <div class="triage-list" id="triageList"></div>
+
+        <div class="verdict-box" id="triageSummary">
+          <strong>实操要点：</strong>规则明确且信息充分的条目先放行再随机抽检；生成了重复编码的必须标红交业务负责人加后缀区分；缺颜色或型号属性的暂留疑点，绝不让 AI 为了填满表格随便猜一个答案。
+        </div>
+      </div>
+    </section>
+
+    <!-- 实验三：最小 4 张底表浏览器 -->
+    <section class="chapter">
+      <div class="chapter-kicker">结构 03 · 最小四表盘点法</div>
+      <h2>不要搞全厂大改造，围绕 1 条业务先立起这 4 张权威底表</h2>
+      <p class="chapter-intro">
+        搭建成品库存和订单跟进，核心底表不需要几十张，先把下面 4 张表拆清职责。点击任意一张卡片，查看表内核心字段、脱敏示例数据以及后期维护规矩。
+      </p>
+
+      <div class="card">
+        <div class="table-tabs" id="tableTabs"></div>
+        <div class="table-stage" id="tableStage"></div>
+      </div>
+    </section>
+
+    <!-- 实操产出：最小数据盘点任务单 -->
+    <section class="chapter">
+      <div class="chapter-kicker">实操产出 · 回公司直接下发</div>
+      <h2>生成《公司最小数据盘点任务单》</h2>
+      <p class="chapter-intro">
+        底表整理最怕口头喊口号。花 30 秒选清你公司眼下要围绕哪条业务盘点、谁握着口径拍板权，直接复制任务单发给厂长或文员开工。
+      </p>
+
+      <div class="card">
+        <div class="form-grid">
+          <div class="field">
+            <label for="selBizLine">先围绕哪 1 条业务盘点底表</label>
+            <select id="selBizLine">
+              <option value="成品出入库与真实库存查询">成品出入库与真实库存查询</option>
+              <option value="客户询盘、报价与订单进度跟进">客户询盘、报价与订单进度跟进</option>
+              <option value="采购原料对账与供应商料号核对">采购原料对账与供应商料号核对</option>
+              <option value="车间报工汇总与送货单台账">车间报工汇总与送货单台账</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="selSourceFiles">当前最混乱的原始资料在哪里</label>
+            <select id="selSourceFiles">
+              <option value="旧系统导出表 + 多个版本 Excel + 客户采购单 PDF">旧系统导出表 + 多个版本 Excel + 客户采购单 PDF</option>
+              <option value="业务员个人微信记录 + 零散报价表">业务员个人微信记录 + 零散报价表</option>
+              <option value="车间手写日报 + 仓库纸质送货单">车间手写日报 + 仓库纸质送货单</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="inpConfirmer">谁拥有最终产品口径拍板权</label>
+            <input type="text" id="inpConfirmer" value="老板本人或跟单主管，负责确认 25% 疑点清单" />
+          </div>
+          <div class="field">
+            <label for="inpMaintainer">底表跑通后，新品新料号由谁维护</label>
+            <input type="text" id="inpMaintainer" value="文员在首单录入前补齐 4 张底表，每周抽检一次" />
+          </div>
+        </div>
+
+        <pre class="charter-preview" id="planPreview"></pre>
+        <button class="btn-primary" id="btnCopyPlan" type="button">一键复制盘点任务单发微信群</button>
+      </div>
+
+      <div class="next-card">
+        <div>
+          <div class="next-kicker">下一课预告 · 顺着现场改</div>
+          <h3 class="next-title">第 3 课：先打送货单再异步记账，保住一线节奏才最稳</h3>
+          <p class="next-desc">
+            底表干净后，2 个下午就能把流程搭起来。下一课带你拆解真实车间与仓库的 3 个硬取舍：为什么不要让 AI 同步调打印机、为什么报工要压到只填 2 项、以及一料多品为什么主动留给人工核对。
+          </p>
+          <a class="btn-accent" href="/ai-course/lesson-03/">进入第 3 课：顺着现场改 →</a>
+        </div>
+        <div class="qr-box">
+          <img class="qr-img" src="/images/wechat-qr.jpg" alt="超越产品思维公众号二维码" />
+          <div class="qr-hint">
+            扫码关注 <strong>超越产品思维</strong><br/>回复 <strong>AI落地</strong> 领 4 张底表模板
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="lesson-toast" id="toast">已复制</div>
+</CoursePageShell>
+
+<style is:global>
+  .lesson2-embed {
+    --red-tint: rgba(200, 64, 43, 0.09);
+    --amber: #b36b12;
+    --amber-tint: rgba(179, 107, 18, 0.11);
+    --green: #1f6b52;
+    --green-tint: rgba(31, 107, 82, 0.10);
+    --radius: 4px;
+    line-height: 1.72;
+  }
+  .lesson2-embed .lesson-hero { padding: 32px 0 30px; border-bottom: 1px solid var(--line); }
+  .lesson2-embed .lesson-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-bottom: 14px; font-size: 12.5px; color: var(--mute); }
+  .lesson2-embed .lesson-badge { background: var(--red); color: #fff; padding: 3px 9px; border-radius: 2px; font-weight: 700; font-size: 12px; }
+  .lesson2-embed h1 { margin: 0 0 14px; font-family: var(--font-serif); font-weight: 900; font-size: clamp(1.85rem, 3.6vw, 2.65rem); line-height: 1.24; letter-spacing: -0.01em; }
+  .lesson2-embed .hero-lead { margin: 0; max-width: 760px; font-size: 15.5px; color: var(--body-ink); line-height: 1.8; }
+
+  .lesson2-embed .chapter { padding: 40px 0; border-bottom: 1px solid var(--line); }
+  .lesson2-embed .chapter:last-of-type { border-bottom: none; padding-bottom: 0; }
+  .lesson2-embed .chapter-kicker { font-family: var(--font-label); font-size: 12px; font-weight: 700; color: var(--red); margin-bottom: 6px; letter-spacing: 0.04em; }
+  .lesson2-embed h2 { margin: 0 0 12px; font-family: var(--font-serif); font-size: clamp(1.4rem, 2.4vw, 1.85rem); font-weight: 800; line-height: 1.32; }
+  .lesson2-embed .chapter-intro { margin: 0 0 22px; font-size: 14.5px; color: var(--body-ink); max-width: 780px; }
+  .lesson2-embed .card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+
+  .lesson2-embed .interactive-guide { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 10px 14px; background: rgba(200, 64, 43, 0.06); border: 1px solid rgba(200, 64, 43, 0.22); border-radius: var(--radius); margin-bottom: 14px; font-size: 13px; color: var(--ink); }
+  .lesson2-embed .guide-left { display: inline-flex; align-items: center; gap: 9px; font-weight: 600; }
+  .lesson2-embed .pulse-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--red); position: relative; display: inline-block; flex-shrink: 0; }
+  .lesson2-embed .pulse-dot::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid var(--red); animation: l2Pulse 1.6s ease-out infinite; }
+  @keyframes l2Pulse { 0% { transform: scale(0.75); opacity: 0.85; } 100% { transform: scale(1.9); opacity: 0; } }
+
+  .lesson2-embed .mode-switch { display: inline-flex; background: var(--soft); padding: 3px; border-radius: var(--radius); border: 1px solid var(--line); }
+  .lesson2-embed .mode-btn { border: none; background: transparent; padding: 5px 12px; font-size: 12.5px; font-weight: 600; color: var(--mute); border-radius: 3px; cursor: pointer; font-family: var(--font-body); transition: all 0.16s ease; }
+  .lesson2-embed .mode-btn.active-before { background: var(--red); color: #fff; }
+  .lesson2-embed .mode-btn.active-after { background: var(--green); color: #fff; }
+
+  .lesson2-embed .query-strip { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 11px 14px; background: var(--dark); color: var(--paper); border-radius: var(--radius); margin-bottom: 14px; font-size: 13.5px; }
+  .lesson2-embed .query-tag { background: var(--red); color: #fff; font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 2px; flex-shrink: 0; }
+
+  .lesson2-embed .svg-box { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 10px; margin-bottom: 14px; }
+  .lesson2-embed .svg-box svg { width: 100%; height: auto; display: block; }
+  .lesson2-embed .svg-clickable { cursor: pointer; }
+  .lesson2-embed .svg-clickable:hover rect.master-rect { filter: drop-shadow(0 5px 12px rgba(22, 20, 15, 0.16)); }
+
+  .lesson2-embed .verdict-box { padding: 13px 16px; background: var(--bg); border-left: 3px solid var(--red); border-radius: 2px; font-size: 13.5px; color: var(--body-ink); }
+  .lesson2-embed .verdict-box.win { border-left-color: var(--green); background: var(--green-tint); color: var(--ink); }
+
+  /* Triage Lab */
+  .lesson2-embed .triage-hud { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .lesson2-embed .hud-item { background: var(--bg); border: 1px solid var(--line); padding: 8px 14px; border-radius: var(--radius); min-width: 140px; }
+  .lesson2-embed .hud-label { font-size: 11.5px; color: var(--mute); display: block; }
+  .lesson2-embed .hud-num { font-family: var(--font-label); font-size: 18px; font-weight: 800; color: var(--ink); }
+  .lesson2-embed .hud-num.good { color: var(--green); }
+
+  .lesson2-embed .triage-list { display: grid; gap: 10px; margin-bottom: 16px; }
+  .lesson2-embed .triage-row { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1.05fr); gap: 14px; align-items: center; }
+  .lesson2-embed .triage-row.is-right { border-left: 4px solid var(--green); }
+  .lesson2-embed .triage-row.is-wrong { border-left: 4px solid var(--red); }
+  .lesson2-embed .triage-src { font-size: 11.5px; color: var(--mute); margin-bottom: 4px; font-family: var(--font-label); }
+  .lesson2-embed .triage-raw { font-size: 14.5px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+  .lesson2-embed .triage-ai { font-size: 12.5px; color: var(--body-ink); }
+  .lesson2-embed .triage-btns { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+  .lesson2-embed .tri-btn { padding: 7px 11px; border: 1px solid var(--line); background: var(--bg); color: var(--body-ink); border-radius: 3px; font-size: 12px; font-weight: 600; cursor: pointer; font-family: var(--font-body); transition: all 0.14s ease; }
+  .lesson2-embed .tri-btn:hover { border-color: var(--ink); background: #fff; color: var(--ink); }
+  .lesson2-embed .tri-btn.picked-auto { background: var(--green); border-color: var(--green); color: #fff; }
+  .lesson2-embed .tri-btn.picked-conflict { background: var(--red); border-color: var(--red); color: #fff; }
+  .lesson2-embed .tri-btn.picked-hold { background: var(--amber); border-color: var(--amber); color: #fff; }
+  .lesson2-embed .triage-feedback { grid-column: 1 / -1; padding-top: 8px; border-top: 1px dashed var(--line); font-size: 12.5px; color: var(--body-ink); }
+
+  /* 4 Tables Browser */
+  .lesson2-embed .table-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; }
+  .lesson2-embed .table-tab { padding: 13px 14px; text-align: left; background: var(--bg); border: 1.5px solid var(--line); border-radius: var(--radius); cursor: pointer; font-family: var(--font-body); transition: all 0.15s ease; }
+  .lesson2-embed .table-tab:hover { border-color: var(--ink); background: #fff; }
+  .lesson2-embed .table-tab.active { background: var(--dark); border-color: var(--dark); color: var(--paper); }
+  .lesson2-embed .table-tab .tab-no { font-family: var(--font-label); font-size: 11px; color: var(--red); display: block; margin-bottom: 3px; }
+  .lesson2-embed .table-tab.active .tab-no { color: #e69d8f; }
+  .lesson2-embed .table-tab .tab-name { font-size: 14px; font-weight: 700; display: block; }
+  .lesson2-embed .table-tab .tab-role { font-size: 11.5px; color: var(--mute); display: block; margin-top: 3px; }
+  .lesson2-embed .table-tab.active .tab-role { color: rgba(247, 246, 242, 0.75); }
+
+  .lesson2-embed .table-stage { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+  .lesson2-embed .sample-wrap { overflow-x: auto; margin: 14px 0; }
+  .lesson2-embed .sample-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .lesson2-embed .sample-table th, .lesson2-embed .sample-table td { border: 1px solid var(--line); padding: 9px 11px; text-align: left; }
+  .lesson2-embed .sample-table th { background: var(--bg); font-weight: 700; color: var(--ink); }
+  .lesson2-embed .table-rule-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 14px; }
+  .lesson2-embed .table-rule-box { padding: 12px 14px; background: var(--bg); border-radius: 3px; font-size: 13px; color: var(--body-ink); }
+  .lesson2-embed .table-rule-box strong { display: block; color: var(--ink); margin-bottom: 4px; }
+
+  /* Form */
+  .lesson2-embed .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 16px; }
+  .lesson2-embed .field label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; color: var(--ink); }
+  .lesson2-embed .field select, .lesson2-embed .field input { width: 100%; padding: 10px 14px; border: 1px solid var(--line); border-radius: var(--radius); background-color: #fff; font-size: 13.5px; font-family: var(--font-body); color: var(--ink); }
+  .lesson2-embed .field select:focus, .lesson2-embed .field input:focus { outline: none; border-color: var(--ink); }
+  .lesson2-embed .field select { appearance: none; -webkit-appearance: none; -moz-appearance: none; padding-right: 40px; cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%233a372f' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; background-size: 14px 14px; }
+  .lesson2-embed .charter-preview { background: #fff; border: 1px solid var(--line); padding: 16px; font-family: var(--font-label); font-size: 12.5px; line-height: 1.75; white-space: pre-wrap; margin-bottom: 14px; border-radius: 3px; }
+  .lesson2-embed .btn-primary { appearance: none; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); padding: 10px 18px; font-size: 13.5px; font-weight: 600; border-radius: var(--radius); cursor: pointer; font-family: var(--font-body); }
+  .lesson2-embed .btn-primary:hover { background: var(--red); border-color: var(--red); }
+
+  .lesson2-embed .next-card { margin-top: 28px; background: var(--dark); color: var(--paper); border-radius: var(--radius); padding: 28px; display: grid; grid-template-columns: 1.55fr 0.85fr; gap: 24px; align-items: center; }
+  .lesson2-embed .next-kicker { font-size: 12px; color: #e69d8f; font-weight: 600; margin-bottom: 8px; }
+  .lesson2-embed .next-title { margin: 0 0 10px; font-family: var(--font-serif); font-size: 21px; font-weight: 800; line-height: 1.38; color: #f7f6f2; }
+  .lesson2-embed .next-desc { margin: 0 0 16px; font-size: 13.5px; color: rgba(247, 246, 242, 0.84); }
+  .lesson2-embed .btn-accent { appearance: none; border: 1px solid var(--red); background: var(--red); color: #fff; padding: 10px 16px; font-size: 13.5px; font-weight: 600; border-radius: var(--radius); text-decoration: none; display: inline-block; }
+  .lesson2-embed .btn-accent:hover { background: var(--red-deep); color: #fff; }
+  .lesson2-embed .qr-box { background: rgba(247, 246, 242, 0.06); border: 1px solid rgba(247, 246, 242, 0.16); border-radius: var(--radius); padding: 16px; text-align: center; }
+  .lesson2-embed .qr-img { width: 132px; height: 132px; object-fit: cover; border-radius: 3px; background: #fff; padding: 4px; display: block; margin: 0 auto 10px; }
+  .lesson2-embed .qr-hint { font-size: 12.5px; color: rgba(247, 246, 242, 0.82); line-height: 1.55; }
+
+  .lesson-toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px); background: var(--dark); color: var(--paper); padding: 10px 18px; border-radius: 4px; font-size: 13px; opacity: 0; pointer-events: none; transition: all 0.22s ease; z-index: 80; }
+  .lesson-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 860px) {
+    .lesson2-embed .triage-row, .lesson2-embed .table-tabs, .lesson2-embed .table-rule-grid, .lesson2-embed .form-grid, .lesson2-embed .next-card { grid-template-columns: 1fr; }
+    .lesson2-embed .triage-btns { justify-content: flex-start; }
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    const $ = (id) => document.getElementById(id);
+    const SESSION_ID = 'l2_' + Math.random().toString(36).slice(2, 10);
+
+    function track(eventName, extra) {
+      if (!/^https?:$/.test(window.location.protocol)) return;
+      const payload = JSON.stringify({
+        source: 'lesson-02',
+        event: eventName,
+        sid: SESSION_ID,
+        mobile: window.innerWidth <= 768,
+        extra: extra || ''
+      });
+      try {
+        if (navigator.sendBeacon) navigator.sendBeacon('/api/diagnosis-track', new Blob([payload], { type: 'application/json' }));
+      } catch (_) {}
+    }
+
+    // ===== 实验 1：口径对齐对比 =====
+    let useMaster = false;
+    function renderAlign() {
+      $('btnRawMode').className = 'mode-btn' + (!useMaster ? ' active-before' : '');
+      $('btnMasterMode').className = 'mode-btn' + (useMaster ? ' active-after' : '');
+
+      const lines = $('alignLines');
+      const mid = $('masterNodeGroup');
+      const res = $('aiResultGroup');
+      const verdict = $('alignVerdict');
+
+      if (!useMaster) {
+        lines.innerHTML = `
+          <path d="M 235 55 C 310 55, 510 80, 610 112" fill="none" stroke="#c8402b" stroke-width="2" stroke-dasharray="5 5"/>
+          <path d="M 235 133 C 330 133, 470 155, 540 165" fill="none" stroke="#b8b5ac" stroke-width="1.8" stroke-dasharray="4 5"/>
+          <text x="415" y="160" fill="#c8402b" font-size="11.5" font-weight="700">无法确认是否同一产品 · 漏算 260 个</text>
+          <path d="M 235 211 C 330 211, 510 165, 610 142" fill="none" stroke="#c8402b" stroke-width="2" stroke-dasharray="5 5"/>
+        `;
+        mid.innerHTML = `
+          <rect class="master-rect" x="322" y="76" width="212" height="114" rx="5" fill="#fff5f3" stroke="#c8402b" stroke-width="2" stroke-dasharray="6 4"/>
+          <text x="428" y="106" text-anchor="middle" fill="#a93422" font-size="13.5" font-weight="800">缺少权威关系底表</text>
+          <text x="428" y="128" text-anchor="middle" fill="#6b6860" font-size="11.5">AI 只能靠字面相似度硬猜</text>
+          <rect x="358" y="144" width="140" height="28" rx="3" fill="#c8402b"/>
+          <text x="428" y="162" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700">点击接入关系底表</text>
+        `;
+        res.innerHTML = `
+          <rect x="612" y="54" width="248" height="158" rx="4" fill="#fff5f3" stroke="#c8402b" stroke-width="2"/>
+          <rect x="612" y="54" width="248" height="30" rx="4" fill="#c8402b"/>
+          <text x="736" y="74" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">AI 误判结果 · 经营事故风险</text>
+          <text x="628" y="108" fill="#16140f" font-size="13" font-weight="700">查到库存：仅 120 个</text>
+          <text x="628" y="132" fill="#a93422" font-size="12">结论：货不够，建议推掉急单</text>
+          <text x="628" y="160" fill="#6b6860" font-size="11.5">真实隐患：漏掉车间刚入库的 260 个</text>
+          <text x="628" y="180" fill="#6b6860" font-size="11.5">且 AI 没报错，老板根本发现不了</text>
+        `;
+        verdict.className = 'verdict-box';
+        verdict.innerHTML = '<strong>为什么直接扔文件夹必翻车：</strong>客户采购单写「A-02」、车间日报写「桌上型下盖黑色」、旧系统写「SJ-309-B」。三者没有经过负责人确认的对应关系，AI 漏算了 260 个库存还一本正经回复货不够，白白丢掉一笔现成急单。';
+      } else {
+        lines.innerHTML = `
+          <path d="M 235 55 C 275 55, 290 102, 322 108" fill="none" stroke="#1f6b52" stroke-width="2.2"/>
+          <path d="M 235 133 L 322 133" fill="none" stroke="#1f6b52" stroke-width="2.2"/>
+          <path d="M 235 211 C 275 211, 290 162, 322 158" fill="none" stroke="#1f6b52" stroke-width="2.2"/>
+          <path d="M 534 133 L 610 133" fill="none" stroke="#1f6b52" stroke-width="2.6"/>
+        `;
+        mid.innerHTML = `
+          <rect class="master-rect" x="322" y="70" width="212" height="126" rx="5" fill="#f2faf7" stroke="#1f6b52" stroke-width="2.2"/>
+          <rect x="322" y="70" width="212" height="28" rx="4" fill="#1f6b52"/>
+          <text x="428" y="89" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700">4 张权威关系底表已生效</text>
+          <text x="428" y="118" text-anchor="middle" fill="#16140f" font-size="12.5" font-weight="700">统一厂内料号：P-102</text>
+          <text x="428" y="138" text-anchor="middle" fill="#3a372f" font-size="11.5">A-02 = 下盖黑色 = SJ-309-B</text>
+          <text x="428" y="162" text-anchor="middle" fill="#1f6b52" font-size="11.5" font-weight="600">三源自动归集 · 零猜想</text>
+          <text x="428" y="182" text-anchor="middle" fill="#6b6860" font-size="10.5">点击切回未对齐状态</text>
+        `;
+        res.innerHTML = `
+          <rect x="612" y="54" width="248" height="158" rx="4" fill="#f2faf7" stroke="#1f6b52" stroke-width="2"/>
+          <rect x="612" y="54" width="248" height="30" rx="4" fill="#1f6b52"/>
+          <text x="736" y="74" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">AI 精准回复 · 有据可查</text>
+          <text x="628" y="108" fill="#16140f" font-size="13" font-weight="700">合并可用库存：380 个</text>
+          <text x="628" y="132" fill="#1f6b52" font-size="12" font-weight="700">结论：明日可准时发 300 个</text>
+          <text x="628" y="160" fill="#3a372f" font-size="11.5">明细：旧库 120 + 车间新入库 260</text>
+          <text x="628" y="180" fill="#3a372f" font-size="11.5">每笔数字都能反查原始单据来源</text>
+        `;
+        verdict.className = 'verdict-box win';
+        verdict.innerHTML = '<strong>接入关系底表后的效果：</strong>权威数据一旦对齐，后续搭建入库、出库和手机查询只花了两个下午。AI 回答出的每一个数字都能反查对应底表和原始单据，老板敢信、敢直接拿去拍板接单。';
+      }
+    }
+
+    $('btnRawMode').addEventListener('click', () => { useMaster = false; renderAlign(); });
+    $('btnMasterMode').addEventListener('click', () => { useMaster = true; renderAlign(); track('align_master'); });
+    $('masterNodeGroup').addEventListener('click', () => { useMaster = !useMaster; renderAlign(); track('align_toggle', String(useMaster)); });
+
+    // ===== 实验 2：75/25 清洗分流台 =====
+    const TRIAGE_ITEMS = [
+      { id: 0, src: '旧系统产品表 · 行 14', raw: '电源外壳上盖 · 黑色 · 12V通用款', ai: 'AI 判定：属性完整，按编码规则唯一生成 P-101-BK，无重码', answer: 'auto', reason: '规则明确、属性齐全且无冲突，直接放行并进入随机抽检即可，省掉负责人 75% 的重复审阅精力。' },
+      { id: 1, src: '客户采购单 · 行 38', raw: '转换插座外壳下盖 · 白色 · 国标三孔', ai: 'AI 判定：属性完整，按规则唯一生成 P-205-WH，无重码', answer: 'auto', reason: '所有编码所需属性清晰，直接按规则处理并留待抽查。' },
+      { id: 2, src: '两份历史 Excel 合并查重', raw: '「美规电源下盖」与「美规加厚下盖」', ai: 'AI 告警：两条名称相近，按现有规则生成了同一个编码 P-108', answer: 'conflict', reason: '编码发生冲突。AI 负责把两条摆在一起查重，到底属于同一产品还是需加后缀区分，必须交熟悉产品的负责人拍板。' },
+      { id: 3, src: '车间手写领料单 · 行 09', raw: '适配器下盖', ai: 'AI 告警：缺少颜色与功率型号，无法对应唯一厂内料号', answer: 'hold', reason: '信息严重不足。绝不能让 AI 为了填满表格胡乱猜一个型号，必须保留原始来源与疑点暂存，等现场核实补充。' },
+      { id: 4, src: '旧系统导出表 · 行 72', raw: '欧规电源上盖 · 阻燃灰 · 24W', ai: 'AI 判定：属性完整，唯一生成 P-312-GY，无冲突', answer: 'auto', reason: '属性齐全、规则可唯一确定，直接自动放行并入抽检池。' },
+      { id: 5, src: '老客户对账单 · 行 51', raw: '客户料号 K-88 对应「电源壳体套装」', ai: 'AI 告警：发现对应厂内上盖 P-101 与下盖 P-102 两个料号', answer: 'conflict', reason: '属于一料多品冲突。必须在关系表里明确拆成两条记录并请负责人核定配套关系，不能默认只扣其中一个库存。' }
+    ];
+
+    const userPicks = {};
+
+    function renderTriage() {
+      const pickedCount = Object.keys(userPicks).length;
+      let rightCount = 0;
+      let bossCount = 0;
+
+      TRIAGE_ITEMS.forEach(item => {
+        const pick = userPicks[item.id];
+        if (pick) {
+          if (pick === item.answer) rightCount++;
+          if (pick !== 'auto') bossCount++;
+        }
+      });
+
+      $('triageDone').textContent = `${pickedCount} / 6`;
+      $('triageScore').textContent = `${rightCount} / 6`;
+      $('triageScore').className = 'hud-num' + (rightCount === 6 ? ' good' : '');
+      $('triageLoad').textContent = pickedCount ? `${Math.round((bossCount / pickedCount) * 100)}%` : '待判定';
+
+      $('triageList').innerHTML = TRIAGE_ITEMS.map(item => {
+        const pick = userPicks[item.id];
+        const rowCls = !pick ? '' : (pick === item.answer ? ' is-right' : ' is-wrong');
+        return `
+          <div class="triage-row${rowCls}">
+            <div>
+              <div class="triage-src">${item.src}</div>
+              <div class="triage-raw">${item.raw}</div>
+              <div class="triage-ai">${item.ai}</div>
+            </div>
+            <div class="triage-btns">
+              <button class="tri-btn ${pick === 'auto' ? 'picked-auto' : ''}" data-id="${item.id}" data-act="auto" type="button">放行抽检</button>
+              <button class="tri-btn ${pick === 'conflict' ? 'picked-conflict' : ''}" data-id="${item.id}" data-act="conflict" type="button">交负责人拍板</button>
+              <button class="tri-btn ${pick === 'hold' ? 'picked-hold' : ''}" data-id="${item.id}" data-act="hold" type="button">暂留疑点</button>
+            </div>
+            ${pick ? `<div class="triage-feedback"><strong>${pick === item.answer ? '判断准确：' : '建议调整：'}</strong>${item.reason}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    $('triageList').addEventListener('click', (e) => {
+      const btn = e.target.closest('.tri-btn');
+      if (!btn) return;
+      userPicks[Number(btn.dataset.id)] = btn.dataset.act;
+      renderTriage();
+      track('triage_pick', `${btn.dataset.id}:${btn.dataset.act}`);
+    });
+    $('btnShowStandard').addEventListener('click', () => {
+      TRIAGE_ITEMS.forEach(item => { userPicks[item.id] = item.answer; });
+      renderTriage();
+      track('triage_standard');
+    });
+    $('btnResetTriage').addEventListener('click', () => {
+      Object.keys(userPicks).forEach(k => delete userPicks[k]);
+      renderTriage();
+    });
+
+    // ===== 实验 3：4 张最小底表浏览器 =====
+    const FOUR_TABLES = [
+      {
+        id: 0, no: '底表 01', name: '厂内产品主表', role: '统一厂里自己怎么叫',
+        purpose: '解决车间俗称与旧系统编码打架的问题。全厂所有入库、报工、出库都锚定这张表的唯一厂内料号。',
+        headers: ['厂内料号', '厂内标准名称', '车间常见俗称', '关键属性', '状态'],
+        rows: [
+          ['P-101-BK', '12V 电源外壳上盖', '桌上型上盖黑', '黑色 · 阻燃 ABS', '在产'],
+          ['P-102-BK', '12V 电源外壳下盖', '桌上型下盖黑', '黑色 · 阻燃 ABS', '在产'],
+          ['P-205-WH', '国标三孔插座下盖', '白三孔底壳', '白色 · PC 料', '在产']
+        ],
+        mustHave: '必须保留「车间常见俗称」列，方便新人和 AI 快速把车间手写单对到标准料号。',
+        maintain: '每开一套新模具或新颜色规格，投产前由生产文员先加一行，再开报工单。'
+      },
+      {
+        id: 1, no: '底表 02', name: '客户料号表', role: '记录客户自己怎么叫',
+        purpose: '客户下单只认自己的料号，绝不会配合改叫你厂里的编码。把客户采购单里的原始叫法原样留档。',
+        headers: ['客户简称', '客户料号', '客户描述名称', '来源单据'],
+        rows: [
+          ['华泰电子', 'A-02', '12V 适配器黑底壳', '2026-10 采购单 PDF'],
+          ['华泰电子', 'K-88', '12V 适配器外壳套装', '2026-10 采购单 PDF'],
+          ['明远电器', 'MY-309', '三孔白色底壳', '历史对账 Excel']
+        ],
+        mustHave: '必须记下「来源单据」，后面核对发现有歧义时，10 秒就能翻回原采购单对质。',
+        maintain: '收到客户新料号首笔订单时录入，不指望一次性翻出十年前已停产的历史料号。'
+      },
+      {
+        id: 2, no: '底表 03', name: '料号关系表', role: '核心枢纽 · 决定库存准不准',
+        purpose: '把客户料号和厂内产品主表准确连起来。特别是遇到一个客户料号对应厂内上盖加下盖时，分成两行如实记录。',
+        headers: ['客户简称', '客户料号', '对应厂内料号', '对应类型', '确认人'],
+        rows: [
+          ['华泰电子', 'A-02', 'P-102-BK', '一对一 · 自动走', '厂长已确认'],
+          ['华泰电子', 'K-88', 'P-101-BK', '一料多品 · 需复核', '厂长已确认'],
+          ['华泰电子', 'K-88', 'P-102-BK', '一料多品 · 需复核', '厂长已确认']
+        ],
+        mustHave: '必须写清「确认人」和「对应类型」，找不到关系与找到多条关系绝不能混为一谈。',
+        maintain: '这张表是最值钱的隐性经验沉淀，新增或变更关系必须经业务负责人复核。'
+      },
+      {
+        id: 3, no: '底表 04', name: '客户档案表', role: '划清归属与防串单底座',
+        purpose: '把不同表格里的客户简称、开票全称和负责业务员统一起来，防止后面接微信跟单 AI 时把 A 的客户查给 B。',
+        headers: ['客户编号', '客户简称', '开票全称', '归属业务员', '结算方式'],
+        rows: [
+          ['C-001', '华泰电子', '深圳市华泰电子科技有限公司', '业务员张强', '月结 30 天'],
+          ['C-002', '明远电器', '东莞市明远电器制造有限公司', '业务员李敏', '款到发货']
+        ],
+        mustHave: '必须明确「归属业务员」，这是第 4 课讲企业 AI 六道安全闸防串单的直接依据。',
+        maintain: '新客户建档同步录入，业务员离职交接时只需改归属列，历史订单不断链。'
+      }
+    ];
+
+    let activeTable = 2;
+    function renderTables() {
+      $('tableTabs').innerHTML = FOUR_TABLES.map(t => `
+        <button class="table-tab ${t.id === activeTable ? 'active' : ''}" data-tid="${t.id}" type="button">
+          <span class="tab-no">${t.no}</span>
+          <span class="tab-name">${t.name}</span>
+          <span class="tab-role">${t.role}</span>
+        </button>
+      `).join('');
+
+      const cur = FOUR_TABLES[activeTable];
+      $('tableStage').innerHTML = `
+        <h3 style="margin:0 0 6px;font-family:var(--font-serif);font-size:19px;">${cur.no} · ${cur.name}</h3>
+        <p style="margin:0;font-size:14px;color:var(--body-ink);">${cur.purpose}</p>
+        <div class="sample-wrap">
+          <table class="sample-table">
+            <thead><tr>${cur.headers.map(h => `<th>${h}</th>`).join('')}</tr></thead>
+            <tbody>${cur.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>
+          </table>
+        </div>
+        <div class="table-rule-grid">
+          <div class="table-rule-box"><strong>绝不能漏的字段</strong>${cur.mustHave}</div>
+          <div class="table-rule-box"><strong>持续维护规矩</strong>${cur.maintain}</div>
+        </div>
+      `;
+    }
+    $('tableTabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('.table-tab');
+      if (!btn) return;
+      activeTable = Number(btn.dataset.tid);
+      renderTables();
+      track('table_tab', String(activeTable));
+    });
+
+    // ===== 实操产出：盘点任务单 =====
+    function renderPlan() {
+      const text = [
+        '【公司最小数据盘点与底表整理任务单】',
+        '----------------------------------------',
+        `1. 本次聚焦业务线：${$('selBizLine').value}`,
+        `2. 需收拢的原始资料：${$('selSourceFiles').value}`,
+        `3. 最终口径拍板人：${$('inpConfirmer').value.trim() || '待指定负责人'}`,
+        `4. 后续常态维护机制：${$('inpMaintainer').value.trim() || '待指定维护人'}`,
+        '----------------------------------------',
+        '执行分工铁律：',
+        '- 先只整理 4 张基础底表：产品主表、客户料号表、关系表、客户表。',
+        '- 规则明确的 75% 交 AI 初筛后抽检；冲突与缺属性的 25% 列疑点清单交拍板人确认。',
+        '- 禁止 AI 在缺信息时硬猜填表；每条待核验项必须保留原始单据来源。',
+        '方法参考：文钊先生 · 公众号「超越产品思维」'
+      ].join('\n');
+      $('planPreview').textContent = text;
+      return text;
+    }
+    ['selBizLine', 'selSourceFiles', 'inpConfirmer', 'inpMaintainer'].forEach(id => {
+      $(id).addEventListener('input', renderPlan);
+      $(id).addEventListener('change', renderPlan);
+    });
+
+    function showToast(msg) {
+      const t = $('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    $('btnCopyPlan').addEventListener('click', () => {
+      const text = renderPlan();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('已复制盘点任务单，可直接发微信群'));
+      }
+      track('copy_plan');
+    });
+
+    $('btnFullscreen').addEventListener('click', () => {
+      document.body.classList.add('fullscreen-mode');
+      showToast('已进入全屏，点右下角或按 ESC 退出');
+    });
+    $('btnExitFullscreen').addEventListener('click', () => document.body.classList.remove('fullscreen-mode'));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') document.body.classList.remove('fullscreen-mode');
+    });
+
+    renderAlign();
+    renderTriage();
+    renderTables();
+    renderPlan();
+    track('pageview');
+  })();
+</script>

@@ -49,6 +49,17 @@ const hrefOf = (e: typeof entry) => e.localSlug ? `/writing/${e.localSlug}/` : e
     </div>
   </nav>}
   <Prose><Content /></Prose>
+  <aside class="article-course-cta" aria-label="企业 AI 落地工具推荐" data-pagefind-ignore>
+    <div class="article-course-cta-copy">
+      <p class="mono">文钊先生 · 企业 AI 落地实战</p>
+      <h3>想测测自家公司上 AI 该先改哪一环？</h3>
+      <p>把这些一线工厂与 B2B 项目的判断做成了免费交互自测工具和实战沙盘，3 分钟算出保守回报与前 30 天投入上限。</p>
+    </div>
+    <div class="article-course-cta-actions">
+      <a class="button" href="/ai-diagnosis/">3 分钟免费自测</a>
+      <a class="button button--ghost" href="/ai-course/">查看实战课目录</a>
+    </div>
+  </aside>
   {series.length > 1 && <nav class="case-end flex flex-wrap justify-between gap-x-8 gap-y-2" aria-label="同专题文章" data-pagefind-ignore>
     {series[pos - 1] ? <a class="text-link" href={hrefOf(series[pos - 1])}>← {series[pos - 1].title.replace(/^[^｜]+｜/, '')}</a> : <span></span>}
     {series[pos + 1] && <a class="text-link" href={hrefOf(series[pos + 1])}>{series[pos + 1].title.replace(/^[^｜]+｜/, '')} →</a>}
