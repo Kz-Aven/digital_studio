@@ -464,7 +464,7 @@ import CoursePageShell from '../../components/CoursePageShell.astro';
     function trackEvent(eventName, extra) {
       if (!/^https?:$/.test(window.location.protocol)) return;
       const payload = JSON.stringify({
-        source: 'ai-diagnosis', event: eventName, sid: SESSION_ID,
+        source: 'ai-diagnosis', event: eventName, sid: SESSION_ID, vid: window.__kzVisitorId ? window.__kzVisitorId() : '',
         biz: state.biz, data: state.data, pain: state.pain,
         orders: state.orders, ticket: state.ticket, staff: state.staff, bossHrs: state.bossHrs,
         mobile: window.innerWidth <= 768, ref: document.referrer ? document.referrer.slice(0, 120) : '', extra: extra || ''

@@ -86,6 +86,22 @@ const {
   <button class="fullscreen-exit-pill" id="btnExitFullscreen" type="button">退出全屏</button>
 </BaseLayout>
 
+<script is:inline>
+  window.__kzVisitorId = function () {
+    try {
+      const k = 'kz_visitor_id_v1';
+      let v = localStorage.getItem(k);
+      if (!v) {
+        v = 'v' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+        localStorage.setItem(k, v);
+      }
+      return v;
+    } catch (_) {
+      return '';
+    }
+  };
+</script>
+
 <style is:global>
   .course-page-shell .shell {
     max-width: 1120px;
@@ -402,6 +418,10 @@ const {
           const data = await res.json();
           if (res.ok && data.ok) {
             localStorage.setItem(STORAGE_KEY, JSON.stringify({ code: data.code, at: Date.now() }));
+            if (navigator.sendBeacon) {
+              const p = JSON.stringify({ source: 'ai-course-unlock', event: 'course_unlock', vid: window.__kzVisitorId ? window.__kzVisitorId() : '', mobile: window.innerWidth <= 768 });
+              navigator.sendBeacon('/api/diagnosis-track', new Blob([p], { type: 'application/json' }));
+            }
             setMsg('验证通过，已解锁全部 6 课实战沙盘！', true);
             setTimeout(() => applyUnlocked(true), 350);
           } else {

@@ -326,6 +326,7 @@ import CoursePageShell from '../../../components/CoursePageShell.astro';
         source: 'lesson-02',
         event: eventName,
         sid: SESSION_ID,
+        vid: window.__kzVisitorId ? window.__kzVisitorId() : '',
         mobile: window.innerWidth <= 768,
         extra: extra || ''
       });

@@ -154,6 +154,17 @@ const lessons = [
 
 <script is:inline>
   (function () {
+    try {
+      let vid = localStorage.getItem('kz_visitor_id_v1');
+      if (!vid) {
+        vid = 'v' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+        localStorage.setItem('kz_visitor_id_v1', vid);
+      }
+      if (/^https?:$/.test(window.location.protocol) && navigator.sendBeacon) {
+        const p = JSON.stringify({ source: 'ai-course-index', event: 'pageview', vid, mobile: window.innerWidth <= 768 });
+        navigator.sendBeacon('/api/diagnosis-track', new Blob([p], { type: 'application/json' }));
+      }
+    } catch (_) {}
     if (!localStorage.getItem('kz_ai_course_unlock_v1')) return;
     document.querySelectorAll('[data-paid-badge="true"]').forEach((el) => {
       el.textContent = '已解锁';

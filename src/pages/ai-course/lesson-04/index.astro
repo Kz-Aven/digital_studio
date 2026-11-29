@@ -294,7 +294,7 @@ import CoursePageShell from '../../../components/CoursePageShell.astro';
     function track(eventName, extra) {
       if (!/^https?:$/.test(window.location.protocol)) return;
       const payload = JSON.stringify({
-        source: 'lesson-04', event: eventName, sid: SESSION_ID,
+        source: 'lesson-04', event: eventName, sid: SESSION_ID, vid: window.__kzVisitorId ? window.__kzVisitorId() : '',
         mobile: window.innerWidth <= 768, extra: extra || ''
       });
       try {
