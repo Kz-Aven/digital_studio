@@ -105,9 +105,17 @@ const skills = ['企业 AI Agent 产品设计', '复杂 B2B 系统', '业务流�
     row-gap: 32px;
     padding-block: clamp(48px, 7vw, 104px) clamp(36px, 5vw, 68px);
   }
-  .ab-hero-copy { min-width: 0; }
-  .ab-hero h1 { margin-top: 18px; font: 900 clamp(56px, 10vw, 156px)/.92 var(--font-serif); }
-  .ab-position { max-width: 24em; margin-top: clamp(18px, 2.5vw, 32px); font: 500 clamp(20px, 2.3vw, 32px)/1.35 var(--font-serif); }
+  .ab-hero-copy { min-width: 0; width: 100%; container-type: inline-size; }
+  .ab-hero h1 {
+    margin-top: 18px;
+    font: 900 clamp(48px, 18.5cqi, 112px)/.96 var(--font-serif);
+    white-space: nowrap;
+  }
+  .ab-position {
+    margin-top: clamp(18px, 2.5vw, 28px);
+    font: 500 clamp(14px, 4.6cqi, 25px)/1.4 var(--font-serif);
+    white-space: nowrap;
+  }
   .ab-hero-avatar {
     width: clamp(240px, 30vw, 400px);
     aspect-ratio: 1;
