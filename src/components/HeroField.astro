@@ -48,7 +48,7 @@
         if (u < 0 || u >= 1 || v < 0 || v >= 1 || !logo) return 0;
         const i = ((v * logoH | 0) * logoW + (u * logoW | 0)) * 4;
         if (logo[i + 3] < 110) return 0;
-        return logo[i] > 150 && logo[i + 1] < 120 ? 2 : 1;
+        return logo[i] > 150 && (logo[i + 1] < 120 || logo[i] - logo[i + 2] > 90) ? 2 : 1;
       };
       for (let y = sy - sR; y <= sy + sR; y += g) for (let x = sx - sR; x <= sx + sR; x += g) {
         const ux = x - sx, uy = y - sy, d = Math.hypot(ux, uy);

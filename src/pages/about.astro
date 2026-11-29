@@ -23,9 +23,14 @@ const skills = ['企业 AI Agent 产品设计', '复杂 B2B 系统', '业务流�
 <BaseLayout title="关于" description={site.about}>
   <Container class="page-content">
     <header class="ab-hero">
-      <p class="mono ab-meta" data-reveal>{site.heroMeta.join(' · ')}</p>
-      <h1 data-reveal="2">{site.author}</h1>
-      <p class="ab-position" data-reveal="3">{site.positioning}</p>
+      <div class="ab-hero-copy">
+        <p class="mono ab-meta" data-reveal>{site.heroMeta.join(' · ')}</p>
+        <h1 data-reveal="2">{site.author}</h1>
+        <p class="ab-position" data-reveal="3">{site.positioning}</p>
+      </div>
+      <figure class="ab-hero-avatar" data-reveal="2">
+        <img src="/images/logo-mark.png" width="640" height="640" alt={`${site.author} Logo 头像`} decoding="async" />
+      </figure>
     </header>
 
     <section class="ab-grid ab-intro" aria-labelledby="ab-intro">
@@ -92,9 +97,27 @@ const skills = ['企业 AI Agent 产品设计', '复杂 B2B 系统', '业务流�
 </BaseLayout>
 
 <style>
-  .ab-hero { padding-block: clamp(56px, 9vw, 128px) clamp(40px, 6vw, 80px); }
-  .ab-hero h1 { margin-top: 18px; font: 900 clamp(56px, 11vw, 168px)/.92 var(--font-serif); }
+  .ab-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: clamp(32px, 5vw, 72px);
+    row-gap: 32px;
+    padding-block: clamp(56px, 9vw, 128px) clamp(40px, 6vw, 80px);
+  }
+  .ab-hero-copy { min-width: 0; }
+  .ab-hero h1 { margin-top: 18px; font: 900 clamp(56px, 10vw, 164px)/.92 var(--font-serif); }
   .ab-position { max-width: 22em; margin-top: clamp(18px, 2.5vw, 32px); font: 500 clamp(20px, 2.8vw, 36px)/1.35 var(--font-serif); }
+  .ab-hero-avatar {
+    display: grid;
+    place-items: center;
+    width: clamp(200px, 24vw, 308px);
+    aspect-ratio: 1;
+    padding: clamp(20px, 2.6vw, 34px);
+    border: 1px solid var(--line);
+    background: #f6f5f0;
+  }
+  .ab-hero-avatar img { display: block; width: 100%; height: 100%; object-fit: contain; }
 
   .ab-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; padding-block: 24px clamp(48px, 6vw, 80px); border-top: 2px solid var(--ink); }
   .ab-grid > * { min-width: 0; }
@@ -141,6 +164,8 @@ const skills = ['企业 AI Agent 产品设计', '复杂 B2B 系统', '业务流�
     .ab-contact-body, .ab-focus { grid-template-columns: minmax(0, 1fr); }
   }
   @media (max-width: 900px) {
+    .ab-hero { grid-template-columns: minmax(0, 1fr); }
+    .ab-hero-avatar { width: clamp(152px, 36vw, 220px); padding: 18px; }
     .ab-grid > h2, .ab-grid > .mono:first-child, .ab-grid > :not(:first-child), .ab-intro .ab-lede, .ab-now { grid-column: 1 / -1 !important; }
     .ab-grid > h2, .ab-grid > .mono:first-child { margin-bottom: 18px; }
     .ab-now { margin-top: 24px; }

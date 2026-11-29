@@ -80,7 +80,7 @@ a:hover { color: var(--red); }
 .site-header[data-hidden] { transform: translateY(-100%); }
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: var(--header-height); border-bottom: 1px solid var(--line); }
 .wordmark { display: inline-flex; flex: none; align-items: center; gap: .65rem; min-height: 44px; font-weight: 700; font-size: .95rem; }
-.brand-logo { display: block; flex: none; width: auto; height: 28px; }
+.brand-logo { display: block; flex: none; width: auto; height: 32px; }
 .brand-mark { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 2px; background: var(--red); color: #fff; font: 700 12px/1 var(--font-serif); }
 .site-nav { display: flex; align-items: center; gap: clamp(.9rem, 2.6vw, 2.2rem); min-width: 0; }
 .site-nav a { position: relative; display: inline-grid; place-items: center; min-height: 44px; white-space: nowrap; font-size: .875rem; }
