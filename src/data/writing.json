@@ -1,5 +1,41 @@
 [
   {
+    "id": "ai-shapan",
+    "title": "买了 AI 工具却没省出人手，我把一线踩坑过程做成了一套实战沙盘",
+    "source": "wechat",
+    "topic": "strategy",
+    "type": "practice",
+    "tags": [
+      "实战"
+    ],
+    "publishedAt": "2026-12-02",
+    "dateStatus": "verified",
+    "editorialOrder": 34,
+    "localSlug": "ai-shapan"
+  },
+  {
+    "id": "tigerose-multi-agent-collaboration",
+    "title": "最近很火的 Orca 多 Agent 协同，几个月前我已经在 Tigerose 里跑通了",
+    "source": "wechat",
+    "topic": "maker",
+    "type": "project",
+    "tags": [
+      "多Agent协同",
+      "Tigerose",
+      "Orca",
+      "Agent Harness"
+    ],
+    "publishedAt": "2026-12-02",
+    "dateStatus": "verified",
+    "editorialOrder": 33,
+    "excerpt": "结合 Tigerose 的内部 A2A 实践与 Orca 的产品路径，拆解多 Agent 协同必须解决的六个工程与产品环节。",
+    "cover": {
+      "src": "/images/writing/articles/tigerose-multi-agent-collaboration/01-tigerose-global-tasks.webp",
+      "alt": "Tigerose 全局任务与协作关系实拍：左侧是 15 位专职助理，中间是任务树，右侧是任务验收清单与协作关系图。"
+    },
+    "localSlug": "tigerose-multi-agent-collaboration"
+  },
+  {
     "id": "shared-agent-memory",
     "title": "每换一个 AI，我就得重新教它做事。后来我搭了个共享记忆库",
     "source": "wechat",
