@@ -119,6 +119,6 @@ export const featuredWriting = entries.filter(({ featured }) => featured)
 
 export const relatedWritingIds: Record<string, string[]> = {
   'taiqing-master': ['Y6q9L9jSUg8Qu2_ZF9janA', 'iHhBEhaqV9ZWyAm17aBGhQ', 'YwZZgT0EzIxy7B14i_VEDw'],
-  tigerose: ['qC-hGxDWm1J5PMBgIXlkVQ', 'OwpiaCLN4V1Ey4OFRHaz_A'],
+  tigerose: ['tigerose-multi-agent-collaboration', 'qC-hGxDWm1J5PMBgIXlkVQ', 'OwpiaCLN4V1Ey4OFRHaz_A'],
   'agent-asset-expert': ['JgRRpNRBAUnq-tayHk6igg', 'iHhBEhaqV9ZWyAm17aBGhQ'],
 };
