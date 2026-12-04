@@ -1,5 +1,23 @@
 [
   {
+    "id": "llm-manager",
+    "title": "模型管理和调度，我是怎么设计的",
+    "source": "wechat",
+    "topic": "models",
+    "type": "method",
+    "tags": [
+      "manager"
+    ],
+    "publishedAt": "2026-12-04",
+    "dateStatus": "verified",
+    "editorialOrder": 36,
+    "cover": {
+      "src": "/images/writing/articles/llm-manager/01-pools-and-configs.webp",
+      "alt": "问答池和文档池以不同权重引用配置 A，共享同一个并发上限"
+    },
+    "localSlug": "llm-manager"
+  },
+  {
     "id": "aigc",
     "title": "拆完网信办 2,139 条 AIGC 备案清单，我看清了三个最值得盯紧的方向",
     "source": "wechat",
