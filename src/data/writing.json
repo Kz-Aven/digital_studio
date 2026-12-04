@@ -1,5 +1,23 @@
 [
   {
+    "id": "aigc",
+    "title": "拆完网信办 2,139 条 AIGC 备案清单，我看清了三个最值得盯紧的方向",
+    "source": "wechat",
+    "topic": "strategy",
+    "type": "industry",
+    "tags": [
+      "AIGC"
+    ],
+    "publishedAt": "2026-12-04",
+    "dateStatus": "verified",
+    "editorialOrder": 35,
+    "cover": {
+      "src": "/images/writing/articles/aigc/01-overall-growth-and-shift.webp",
+      "alt": "2024 至 2026 年（1–10 月同口径）中国 AIGC 公示总量跃升与地方登记反超国家备案趋势图"
+    },
+    "localSlug": "aigc"
+  },
+  {
     "id": "ai-shapan",
     "title": "买了 AI 工具却没省出人手，我把一线踩坑过程做成了一套实战沙盘",
     "source": "wechat",
