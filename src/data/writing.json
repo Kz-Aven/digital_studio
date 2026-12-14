@@ -1,5 +1,21 @@
 [
   {
+    "id": "ai-agent-network",
+    "title": "把私人 AI 接入 Agent Network ：从 0 到 1 实操复盘与 6 条避坑清单",
+    "source": "wechat",
+    "topic": "maker",
+    "type": "research",
+    "tags": [],
+    "publishedAt": "2026-12-14",
+    "dateStatus": "verified",
+    "editorialOrder": 37,
+    "cover": {
+      "src": "/images/writing/articles/ai-agent-network/01-records.webp",
+      "alt": "已发布的服务决定主页列出什么，带签名的交付凭证用来汇总实绩。"
+    },
+    "localSlug": "ai-agent-network"
+  },
+  {
     "id": "llm-manager",
     "title": "模型管理和调度，我是怎么设计的",
     "source": "wechat",
